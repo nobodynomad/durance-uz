@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru" data-theme="custom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Палитра — Morph UI Kit</title>
+  <link rel="stylesheet" href="assets/styles/main.css">
+  <link rel="stylesheet" href="theme.css" id="project-theme">
+  <link rel="stylesheet" href="guide.css">
+  <script src="studio.js" defer></script>
+  <script src="palette.js" defer></script>
+</head>
+<body>
+  <header class="guide-header"><div class="guide-wrap">
+    <a class="text-heading" href="index.html">Morph UI Kit</a>
+    <nav class="cluster text-label" aria-label="Разделы">
+      <a href="index.html">Дизайн-система</a><a href="#scales">Шкалы</a><a href="#roles">Назначение цветов</a><a href="starter.html">Пример страницы</a>
+    </nav>
+  </div></header>
+  <main class="guide-wrap">
+    <section class="guide-section" id="scales" aria-labelledby="palette-title">
+      <h1 id="palette-title">Палитра</h1>
+      <p class="guide-lead">Нажмите на оттенок, чтобы выбрать цвет или ввести HEX. Изменение применится ко всем элементам сайта, которым назначен этот оттенок.</p>
+      <p id="palette-status" role="status" aria-live="polite"></p>
+      <div id="scale-list"></div>
+    </section>
+    <section class="guide-section" id="roles" aria-labelledby="roles-title">
+      <h2 id="roles-title">Назначение цветов</h2>
+      <p class="guide-lead">Выберите оттенок для фона, текста, границ или тени. Выбор сразу сохраняется в теме проекта.</p>
+      <label class="palette-search">Найти элемент<input type="search" id="role-search" placeholder="Например, кнопка, ссылка или HEX"></label>
+      <ul class="role-list" id="role-list"></ul>
+      <p id="empty-roles" hidden>Совпадений нет.</p>
+    </section>
+  </main>
+  <dialog class="shade-dialog" id="shade-dialog" aria-labelledby="shade-title">
+    <form id="shade-form">
+      <h2 class="text-heading" id="shade-title">Цвет оттенка</h2>
+      <label for="shade-hex" class="text-label">HEX</label>
+      <div class="shade-inputs">
+        <input type="color" id="shade-color" aria-label="Подобрать цвет">
+        <input type="text" id="shade-hex" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="shade-message">
+      </div>
+      <p id="shade-message" role="status"></p>
+      <div class="theme-actions">
+        <button class="btn btn--primary" type="submit">Сохранить</button>
+        <button class="btn" id="shade-cancel" type="button">Отмена</button>
+      </div>
+      <button class="link text-label" id="shade-reset" type="button" hidden>Вернуть исходный цвет</button>
+    </form>
+  </dialog>
+  <script id="palette-data" type="application/json">{"scales":{"neutral":{"0":"#FFFFFF","1":"#F5F5F5","2":"#ECECEC","3":"#E2E2E2","4":"#CFCFCF","5":"#B7B7B7","6":"#9C9C9C","7":"#818181","8":"#656565","9":"#585858","10":"#414141","11":"#333333","12":"#282828","13":"#111111"},"accent":{"0":"#F2F7F5","1":"#E2EDEA","2":"#C1D9D2","3":"#95BEB2","4":"#5D9D8D","5":"#007A66"},"success":{"0":"#F6FFED","1":"#D9F7BE","2":"#B7EB8F","3":"#95DE64","4":"#73D13D","5":"#52C41A","6":"#389E0D","7":"#237804","8":"#135200","9":"#092B00"},"attention":{"0":"#FFFBE6","1":"#FFF1B8","2":"#FFE58F","3":"#FFD666","4":"#FFC53D","5":"#FAAD14","6":"#D48806","7":"#AD6800","8":"#874D00","9":"#613400"},"danger":{"0":"#FFF1F0","1":"#FFCCC7","2":"#FFA39E","3":"#FF7875","4":"#FF4D4F","5":"#F5222D","6":"#CF1322","7":"#A8071A","8":"#820014","9":"#5C0011"},"info":{"0":"#E6F4FF","1":"#BAE0FF","2":"#91CAFF","3":"#69B1FF","4":"#4096FF","5":"#1677FF","6":"#0958D9","7":"#003EB3","8":"#002C8C","9":"#001D66"}},"roles":{"--clr-background-neutral-1-rest":"neutral-0","--clr-background-neutral-1-hover":"neutral-1","--clr-background-neutral-2-rest":"neutral-1","--clr-background-neutral-2-hover":"neutral-2","--clr-background-neutral-3-rest":"neutral-2","--clr-background-neutral-3-hover":"neutral-3","--clr-background-button-secondary-hover":"accent-5","--clr-background-disabled":"neutral-2","--clr-background-inverted":"neutral-13","--clr-background-accent-1-rest":"accent-5","--clr-background-accent-1-hover":null,"--clr-background-accent-2-rest":"accent-0","--clr-background-accent-2-hover":"accent-1","--clr-background-accent_surface-1-rest":null,"--clr-background-accent_surface-2-rest":null,"--clr-background-accent_surface-3-rest":null,"--clr-background-backdrop":null,"--clr-background-success-1-rest":"success-5","--clr-background-success-1-hover":"success-6","--clr-background-success-2-rest":"success-0","--clr-background-success-2-hover":"success-1","--clr-background-attention-1-rest":"attention-5","--clr-background-attention-1-hover":"attention-6","--clr-background-attention-2-rest":"attention-0","--clr-background-attention-2-hover":"attention-1","--clr-background-danger-1-rest":"danger-5","--clr-background-danger-1-hover":"danger-6","--clr-background-danger-2-rest":"danger-0","--clr-background-danger-2-hover":"danger-1","--clr-background-info-1-rest":"info-5","--clr-background-info-1-hover":"info-6","--clr-background-info-2-rest":"info-0","--clr-background-info-2-hover":"info-1","--clr-foreground-neutral-1":"neutral-13","--clr-foreground-neutral-2":"neutral-6","--clr-foreground-neutral-3":"neutral-5","--clr-foreground-control-icon":"neutral-5","--clr-foreground-button-secondary-hover":"neutral-0","--clr-foreground-disabled":"neutral-4","--clr-foreground-on-emphasis":"neutral-0","--clr-foreground-inverted":"neutral-0","--clr-foreground-link-1-rest":"accent-5","--clr-foreground-link-1-hover":null,"--clr-foreground-link-2-rest":"neutral-10","--clr-foreground-link-2-hover":null,"--clr-foreground-link-on-emphasis-rest":"neutral-0","--clr-foreground-link-on-emphasis-hover":"neutral-0","--clr-foreground-accent":"accent-5","--clr-foreground-success":"success-5","--clr-foreground-success-icon":"success-5","--clr-foreground-attention":"attention-5","--clr-foreground-attention-icon":"attention-5","--clr-foreground-danger":"danger-5","--clr-foreground-danger-icon":"danger-5","--clr-foreground-info":"info-5","--clr-foreground-info-icon":"info-5","--clr-border-neutral-1":"neutral-4","--clr-border-neutral-2":"neutral-3","--clr-border-on-emphasis-1":"neutral-0","--clr-border-on-emphasis-2":"neutral-0","--clr-border-disabled":"neutral-6","--clr-border-accent-1":"accent-5","--clr-border-accent-2":"accent-3","--clr-border-success-1":"success-5","--clr-border-success-2":"success-2","--clr-border-attention-1":"attention-5","--clr-border-attention-2":"attention-2","--clr-border-danger-1":"danger-5","--clr-border-danger-2":"danger-2","--clr-border-info-1":"info-5","--clr-border-info-2":"info-2","--clr-focus-outline-color":"accent-5","--clr-focus-shadow-color":"neutral-0","--shadow-xs":"neutral-13","--shadow-sm":"neutral-13","--shadow-md":"neutral-13","--shadow-lg":"neutral-13","--shadow-xl":"neutral-13"}}</script>
+</body>
+</html>

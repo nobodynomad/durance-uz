@@ -1,0 +1,129 @@
+@use "../abstracts/tokens/typography" as type;
+@use "../abstracts/functions/get-token" as *;
+@use "../abstracts/mixins/focus-visible" as *;
+@use "../abstracts/mixins/transition" as *;
+
+/* ======================================================
+  1.0 BASE STYLES
+====================================================== */
+
+/* 1.1 WRAPPER
+/––––––––––––––––––––––––------------ */
+.input-text {
+	display: inline-flex;
+	align-items: stretch;
+	block-size: get-token("control-size", "md");
+	padding-inline: get-token("space", 100);
+	cursor: text;
+	background-color: get-token("color", "background", "neutral", 1, "rest");
+	border: get-token("border-width", "default") solid get-token("color", "border", "neutral", 1);
+	border-radius: get-token("border-radius", "none");
+
+	// Adjust horizontal padding based on trailing action
+	&:has(.input-text__action) {
+		padding-inline-end: get-token("space", 050);
+	}
+
+	// Focus state
+	&:has(.input-text__input:focus-visible) {
+		@include focus-visible(1.5px, -1.5px);
+	}
+
+	// Disabled state
+	&:has(.input-text__input[disabled]) {
+		background-color: get-token("color", "background", "disabled");
+		border-color: get-token("color", "border", "disabled");
+	}
+
+	// Adjust horizontal padding based on icon position
+	&:has(.input-text__icon:first-child) {
+		padding-inline-end: get-token("space", 0);
+	}
+
+	&:has(.input-text__icon:last-child) {
+		padding-inline-start: get-token("space", 0);
+	}
+}
+
+/* 1.2 INPUT
+/––––––––––––––––––––––––------------ */
+.input-text__input {
+	inline-size: 100%;
+	@include type.text-style("control");
+	background-color: transparent;
+	border: 0;
+
+	// Focus state
+	&:focus-visible {
+		outline: 0;
+	}
+
+	// Adjust horizontal padding based on icon/action position
+	.input-text:has(.input-text__action) & {
+		padding-inline-end: get-token("space", 050);
+	}
+
+	.input-text:has(.input-text__icon:first-child) & {
+		padding-inline-end: get-token("space", 100);
+	}
+
+	.input-text:has(.input-text__icon:last-child) & {
+		padding-inline-start: get-token("space", 100);
+	}
+}
+
+/* 1.3 ICON
+/––––––––––––––––––––––––------------ */
+.input-text__icon {
+	--icon-size: #{get-token("icon-size", "md")};
+	--icon-color: #{get-token("color", "foreground", "control-icon")};
+
+	flex-shrink: 0;
+	align-self: center;
+	margin-inline-end: get-token("space", 100);
+	pointer-events: none;
+}
+
+/* 1.4 ACTION
+/––––––––––––––––––––––––------------ */
+.input-text__action {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	padding-inline: get-token("space", 050);
+	color: get-token("color", "foreground", "control-icon");
+	cursor: pointer;
+	background-color: transparent;
+	border: 0;
+
+	&[hidden] {
+		display: none;
+	}
+
+	// Hover state
+	&:hover {
+		color: get-token("color", "foreground", "neutral", 1);
+	}
+
+	// Focus state
+	&:focus-visible {
+		@include focus-visible;
+	}
+}
+
+.input-text__action-icon {
+	--icon-size: #{get-token("icon-size", "md")};
+
+	pointer-events: none;
+}
+
+/* ======================================================
+  2.0 VALIDATION STATUS
+====================================================== */
+
+/* 2.1 ERROR
+/––––––––––––––––––––––––------------ */
+.input-text[data-validation-status="error"]:focus-within {
+	outline-color: get-token("color", "border", "danger", 1);
+}

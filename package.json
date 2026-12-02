@@ -1,0 +1,51 @@
+{
+  "name": "@nobodynomad/morph-ui-kit",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Morph UI Kit — компоненты, типографика и настраиваемая тема для сайтов",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nobodynomad/morph-ui-kit.git"
+  },
+  "exports": {
+    ".": "./assets/scripts/main.js",
+    "./components": "./assets/scripts/main.js",
+    "./styles.css": "./assets/styles/main.css",
+    "./theme.css": "./theme.css",
+    "./icons.svg": "./assets/images/sprite.svg"
+  },
+  "files": [
+    "assets",
+    "durance",
+    "src",
+    "scripts/*.mjs",
+    "scripts/preview.py",
+    "tests/test_palette.py",
+    "tests/test_storefront.py",
+    "theme.css",
+    "index.html",
+    "starter.html",
+    "palette.html",
+    "guide.css",
+    "guide.js",
+    "palette.js",
+    "studio.js",
+    "licenses",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "python3 scripts/preview.py",
+    "test": "python3 -m unittest discover -s tests"
+  },
+  "devDependencies": {
+    "@popperjs/core": "2.11.8",
+    "esbuild": "0.27.0",
+    "postcss": "8.5.6",
+    "sass": "1.94.1",
+    "svg-sprite": "2.0.4"
+  }
+}

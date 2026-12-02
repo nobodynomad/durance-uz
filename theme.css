@@ -1,0 +1,32 @@
+/* Тема проекта. Подключите после styles.css и задайте data-theme="custom" у html. */
+:root[data-theme="custom"] {
+  --morph-accent: #007a66;
+  --morph-ink: #007a66;
+  --morph-on-accent: #ffffff;
+  --morph-font-body: "Bounded", sans-serif;
+  --morph-font-heading: "Bounded", sans-serif;
+  --morph-root-size: 100%;
+}
+/* morph-editor:start */
+:root[data-theme="custom"] {
+  --morph-edit-accent-0: #FBF5F5;
+  --morph-edit-accent-1: #F7E9E9;
+  --morph-edit-accent-2: #E6BBBB;
+  --morph-edit-accent-3: #DBA1A1;
+  --morph-edit-accent-4: #111111;
+  --morph-edit-accent-5: #AE5454;
+  --morph-role-clr-background-accent-1-hover: var(--morph-swatch-accent-5);
+  --morph-role-clr-background-accent-1-rest: var(--morph-swatch-accent-4);
+  --morph-role-clr-background-accent_surface-1-rest: var(--morph-swatch-accent-0);
+  --morph-role-clr-background-accent_surface-2-rest: var(--morph-swatch-accent-1);
+  --morph-role-clr-background-accent_surface-3-rest: var(--morph-swatch-accent-3);
+  --morph-role-clr-background-button-secondary-hover: var(--morph-swatch-accent-5);
+  --morph-role-clr-border-accent-1: var(--morph-swatch-accent-4);
+  --morph-role-clr-focus-outline-color: var(--morph-swatch-accent-4);
+  --morph-role-clr-foreground-accent: var(--morph-swatch-accent-4);
+  --morph-role-clr-foreground-link-1-hover: var(--morph-swatch-accent-5);
+  --morph-role-clr-foreground-link-1-rest: var(--morph-swatch-accent-4);
+  --morph-font-body: "Jost", sans-serif;
+  --morph-font-heading: "Playfair Display", serif;
+}
+/* morph-editor:end */

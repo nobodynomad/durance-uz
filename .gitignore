@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+*.tgz
+.playwright-cli/
+__pycache__/
+/Durance-Uzbekistan.html

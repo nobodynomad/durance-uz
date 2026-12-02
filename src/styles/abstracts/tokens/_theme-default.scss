@@ -1,0 +1,260 @@
+////
+/// Color Token Definitions
+///
+/// This file defines the complete color system for the design system,
+/// including base color palettes and semantic theme mappings. Base colors
+/// provide the raw color scales, while theme maps assign semantic meaning
+/// to those colors for specific use cases.
+///
+/// @group Tokens
+/// @since 0.0.1
+////
+
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "sass:color";
+@use "sass:meta";
+@use "palette-assignments" as palette;
+
+/* ======================================================
+Table of Contents
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+	1.0 BASE COLORS
+	2.0 SEMANTIC COLORS
+	3.0 SHADOWS
+====================================================== */
+
+/* ======================================================
+  1.0 BASE COLORS
+====================================================== */
+// Change this seed for another project. Neutrals and status colors are independent.
+$accent: #007a66 !default;
+
+// Steps 0–4 tint the seed in OKLab. Step 5 is the seed itself.
+$scale-weights: (6%, 13%, 28%, 48%, 73%);
+@function color-scale($seed) {
+	$steps: ();
+	@for $i from 0 to list.length($scale-weights) {
+		$weight: list.nth($scale-weights, $i + 1);
+		$mixed: color.mix($seed, white, $weight, $method: oklab);
+		$channels: ();
+		@each $channel in ("red", "green", "blue") {
+			$channels: list.append($channels, math.clamp(0, math.round(color.channel($mixed, $channel, $space: rgb)), 255));
+		}
+		$steps: map.set($steps, $i, rgb($channels...));
+	}
+	@return map.set($steps, 5, $seed);
+}
+
+$neutral: (
+	0: #ffffff, 1: #f5f5f5, 2: #ececec, 3: #e2e2e2,
+	4: #cfcfcf, 5: #b7b7b7, 6: #9c9c9c, 7: #818181,
+	8: #656565, 9: #585858, 10: #414141, 11: #333333,
+	12: #282828, 13: #111111,
+);
+$accent-scale: color-scale($accent);
+// Light Ant Design presets, indexed 0–9 in Morph.
+$status-scales: (
+	"success": (
+		0: #f6ffed, 1: #d9f7be, 2: #b7eb8f, 3: #95de64, 4: #73d13d,
+		5: #52c41a, 6: #389e0d, 7: #237804, 8: #135200, 9: #092b00,
+	),
+	"attention": (
+		0: #fffbe6, 1: #fff1b8, 2: #ffe58f, 3: #ffd666, 4: #ffc53d,
+		5: #faad14, 6: #d48806, 7: #ad6800, 8: #874d00, 9: #613400,
+	),
+	"danger": (
+		0: #fff1f0, 1: #ffccc7, 2: #ffa39e, 3: #ff7875, 4: #ff4d4f,
+		5: #f5222d, 6: #cf1322, 7: #a8071a, 8: #820014, 9: #5c0011,
+	),
+	"info": (
+		0: #e6f4ff, 1: #bae0ff, 2: #91caff, 3: #69b1ff, 4: #4096ff,
+		5: #1677ff, 6: #0958d9, 7: #003eb3, 8: #002c8c, 9: #001d66,
+	),
+);
+$original-scales: map.merge((
+	"neutral": $neutral,
+	"accent": $accent-scale,
+), $status-scales);
+// Older selection files only contain role assignments.
+$shade-overrides: map.get(meta.module-variables("palette"), "shade-overrides") !default;
+$theme-default-base-colors: $original-scales;
+@if $shade-overrides {
+	@each $family, $steps in $shade-overrides {
+		@each $step, $value in $steps {
+			@if map.has-key($original-scales, $family, $step) {
+				$theme-default-base-colors: map.set($theme-default-base-colors, $family, $step, $value);
+			}
+		}
+	}
+}
+$neutral: map.get($theme-default-base-colors, "neutral");
+$neutral: map.merge($neutral, ("white": map.get($neutral, 0), "black": map.get($neutral, 13)));
+$theme-default-base-colors: map.set($theme-default-base-colors, "neutral", $neutral);
+$accent-scale: map.get($theme-default-base-colors, "accent");
+$status-scales: map.remove($theme-default-base-colors, "neutral", "accent");
+
+@function contrast($first, $second) {
+	$a: color.channel($first, "y", $space: xyz-d65) + 0.05;
+	$b: color.channel($second, "y", $space: xyz-d65) + 0.05;
+	@return math.div(math.max($a, $b), math.min($a, $b));
+}
+
+$button: map.get($accent-scale, 5);
+$on-accent-step: 0;
+$on-accent: map.get($neutral, 0);
+@if contrast($on-accent, $button) < 4.5 {
+	$on-accent-step: if(contrast(map.get($neutral, 13), $button) >= 4.5, 13, null);
+	$on-accent: if($on-accent-step == null, black, map.get($neutral, $on-accent-step));
+}
+$muted-step: if($on-accent-step == 0, 2, 11);
+$muted-on-accent: map.get($neutral, $muted-step);
+@if contrast($muted-on-accent, $button) < 4.5 {
+	$muted-step: $on-accent-step;
+	$muted-on-accent: $on-accent;
+}
+$accent-hover: color-mix(in oklab, var(--clr-background-accent-1-rest) 82%, black);
+@if $button == black or contrast($on-accent, color.mix($button, black, 82%, $method: oklab)) < 4.5 {
+	$accent-hover: ("accent", 4);
+}
+$accent-ink-source: if(contrast($button, map.get($neutral, 3)) >= 4.5, ("accent", 5), ("neutral", 13));
+$on-accent-source: if($on-accent-step == null, black, ("neutral", $on-accent-step));
+
+/* ======================================================
+  2.0 SEMANTIC COLORS
+====================================================== */
+$role-shades: (
+	"background": (
+		"neutral": (
+			1: (
+				"rest": ("neutral", 0),
+				"hover": ("neutral", 1),
+			),
+			2: (
+				"rest": ("neutral", 1),
+				"hover": ("neutral", 2),
+			),
+			3: (
+				"rest": ("neutral", 2),
+				"hover": ("neutral", 3),
+			),
+		),
+		"button-secondary-hover": ("accent", 5),
+		"disabled": ("neutral", 2),
+		"inverted": ("neutral", 13),
+		"accent": (
+			1: (
+				"rest": ("accent", 5),
+				"hover": $accent-hover,
+			),
+			2: (
+				"rest": ("accent", 0),
+				"hover": ("accent", 1),
+			),
+		),
+		"accent_surface": (
+			1: ("rest": #ffffff),
+			2: ("rest": #ffffff),
+			3: ("rest": #ffffff),
+		),
+		"backdrop": color-mix(in srgb, var(--clr-background-inverted) 40%, transparent),
+	),
+	"foreground": (
+		"neutral": (
+			1: ("neutral", 13),
+			2: ("neutral", 7),
+			3: ("neutral", 6),
+		),
+		"control-icon": ("neutral", 8),
+		"button-secondary-hover": ("neutral", 0),
+		"disabled": ("neutral", 7),
+		"on-emphasis": $on-accent-source,
+		"inverted": ("neutral", 0),
+		"link": (
+			1: (
+				"rest": $accent-ink-source,
+				"hover": color-mix(in oklab, var(--clr-foreground-link-1-rest) 82%, black),
+			),
+			2: (
+				"rest": ("neutral", 10),
+				"hover": var(--clr-foreground-link-1-hover),
+			),
+			"on-emphasis": (
+				"rest": $on-accent-source,
+				"hover": if($muted-step == null, black, ("neutral", $muted-step)),
+			),
+		),
+		"accent": $accent-ink-source,
+	),
+	"border": (
+		"neutral": (
+			1: ("neutral", 7),
+			2: ("neutral", 4),
+		),
+		"on-emphasis": (
+			1: ("neutral", 0),
+			2: ("neutral", 0),
+		),
+		"disabled": ("neutral", 7),
+		"accent": (
+			1: $accent-ink-source,
+			2: ("accent", 3),
+		),
+	),
+	"focus": (
+		"outline-color": $accent-ink-source,
+		"shadow-color": ("neutral", 0),
+	),
+);
+
+@each $name in map.keys($status-scales) {
+	$role-shades: map.set($role-shades, "background", $name, (
+		1: ("rest": ($name, 5), "hover": ($name, 6)),
+		2: ("rest": ($name, 0), "hover": ($name, 1)),
+	));
+	$role-shades: map.set($role-shades, "border", $name, (1: ($name, 5), 2: ($name, 2)));
+	$role-shades: map.set($role-shades, "foreground", $name, ($name, 5));
+	$role-shades: map.set($role-shades, "foreground", "#{$name}-icon", ($name, 5));
+}
+
+@function assigned-color($name, $default) {
+	$shade: if(map.has-key(palette.$assignments, $name), map.get(palette.$assignments, $name), $default);
+	@if meta.type-of($shade) != "list" { @return $shade; }
+	$color: map.get($theme-default-base-colors, $shade...);
+	@if $color == null { @error "Unknown palette shade for #{$name}: #{$shade}"; }
+	@if $name == "--clr-background-backdrop" { @return color.change($color, $alpha: 0.4); }
+	@return $color;
+}
+
+@function apply-assignments($tokens, $prefix: "--clr") {
+	@each $key, $value in $tokens {
+		$name: "#{$prefix}-#{$key}";
+		@if meta.type-of($value) == "map" {
+			$tokens: map.set($tokens, $key, apply-assignments($value, $name));
+		} @else {
+			$tokens: map.set($tokens, $key, assigned-color($name, $value));
+		}
+	}
+	@return $tokens;
+}
+
+$theme-default-colors: apply-assignments($role-shades);
+
+/* ======================================================
+  3.0 SHADOWS
+====================================================== */
+$shadow-color: map.get($theme-default-base-colors, "neutral", "black");
+@function theme-shadow($name, $ambient, $offset, $blur) {
+	$role: "--shadow-#{$name}";
+	$shade: if(map.has-key(palette.$assignments, $role), map.get(palette.$assignments, $role), ("neutral", 13));
+	$ink: "var(--morph-role-shadow-#{$name}, var(--morph-swatch-#{list.nth($shade, 1)}-#{list.nth($shade, 2)}, #{assigned-color($role, $shadow-color)}))";
+	@return "0 0 #{$ambient} color-mix(in srgb, #{$ink} 12%, transparent), 0 #{$offset} #{$blur} color-mix(in srgb, #{$ink} 14%, transparent)";
+}
+$theme-default-shadows: (
+	"xs": theme-shadow("xs", 2px, 1px, 2px),
+	"sm": theme-shadow("sm", 2px, 2px, 4px),
+	"md": theme-shadow("md", 2px, 4px, 8px),
+	"lg": theme-shadow("lg", 2px, 8px, 16px),
+	"xl": theme-shadow("xl", 8px, 14px, 28px),
+);

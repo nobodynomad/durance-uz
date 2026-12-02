@@ -1,0 +1,22 @@
+////
+/// CSS Custom Properties Generation
+///
+/// This file generates CSS custom properties (variables) for theme colors
+/// by applying the generate-color-variables mixin to theme maps. It serves
+/// as the entry point for converting Sass design tokens into runtime-accessible
+/// CSS variables.
+///
+/// @group Tokens
+/// @since 0.0.1
+////
+
+@use "mixins/generate-css-variables" as *;
+@use "tokens/theme-default" as *;
+
+// Generate CSS custom properties for the default theme
+// Output format: --clr-{category}-{variant}: {value}
+:root,
+[data-theme="default"] {
+	@include generate-css-variables($theme-default-colors, "clr");
+	@include generate-css-variables($theme-default-shadows, "shadow");
+}

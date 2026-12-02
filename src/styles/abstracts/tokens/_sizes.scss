@@ -1,0 +1,157 @@
+////
+/// Size Token Definitions
+///
+/// This file defines the complete sizing system for the design system,
+/// including base size scales and semantic size mappings. Base sizes
+/// provide the raw size scales, while semantic maps assign meaningful
+/// names to those sizes for specific use cases.
+///
+/// @group Tokens
+/// @since 0.0.1
+////
+
+@use "sass:map";
+
+/* ======================================================
+Table of Contents
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+	1.0 BASE SIZE SCALE
+	2.0 ELEMENT DIMENSIONS
+		2.1 Spacing
+		2.2 Control sizes
+		2.3 Icon sizes
+		2.4 Max widths
+		2.5 Aspect ratio
+	3.0 DECORATIVE PROPERTIES
+		3.1 Border width
+		3.2 Border radius
+	4.0 RESPONSIVE
+		4.1 Breakpoints
+====================================================== */
+
+/* ======================================================
+  1.0 ELEMENT DIMENSIONS
+====================================================== */
+
+/* 1.1 SPACING
+/––––––––––––––––––––––––------------ */
+$spacing: (
+	0: 0,
+	025: 0.125rem,
+	050: 0.25rem,
+	075: 0.375rem,
+	100: 0.5rem,
+	150: 0.75rem,
+	200: 1rem,
+	250: 1.25rem,
+	300: 1.5rem,
+	400: 2rem,
+	500: 2.5rem,
+	600: 3rem,
+	700: 3.5rem,
+	800: 4rem,
+	1000: 5rem,
+	1200: 6rem,
+	1600: 8rem,
+	2000: 10rem,
+);
+
+/* 1.2 CONTROL SIZES
+/––––––––––––––––––––––––------------ */
+/// Height values for form controls and interactive elements
+$control-sizes: (
+	"xs": 1.5rem,
+	"sm": 2rem,
+	"md": 2.75rem,
+	"lg": 3rem,
+);
+
+/* 1.3 ICON SIZES
+/––––––––––––––––––––––––------------ */
+$icon-sizes: (
+	"xs": 0.75rem,
+	"sm": 1rem,
+	"md": 1.25rem,
+	"lg": 1.5rem,
+);
+
+/* 1.4 MAX WIDTHS
+/––––––––––––––––––––––––------------ */
+/// Maximum width constraints for content and containers
+$max-widths: (
+	// Text widths
+	"prose": 65ch,
+	"prose-narrow": 55ch,
+	"prose-wide": 80ch,
+
+	// Component widths
+	"xs": 20rem,
+	"sm": 24rem,
+	"md": 28rem,
+	"lg": 32rem,
+	"xl": 40rem,
+	"2xl": 48rem,
+	"3xl": 56rem
+);
+
+/* 1.5 ASPECT RATIO
+/––––––––––––––––––––––––------------ */
+$aspect-ratio: (
+	"square": "1 / 1",
+	"landscape": "16 / 9",
+	"wide": "21 / 9",
+	"classic": "4 / 3",
+	"portrait": "3 / 4",
+	"story": "9 / 16",
+);
+
+/* ======================================================
+  2.0 DECORATIVE PROPERTIES
+====================================================== */
+
+/* 2.1 BORDER WIDTH
+/––––––––––––––––––––––––------------ */
+$border-widths: (
+	"none": 0,
+	"sm": 0.0625rem,
+	"md": 0.125rem,
+	"lg": 0.25rem,
+	"default": 0.0625rem,
+);
+
+/* 2.2 BORDER RADIUS
+/––––––––––––––––––––––––------------ */
+/// Corner radius values
+$border-radius: (
+	"none": 0,
+	"xs": 0.125rem,
+	"sm": 0.25rem,
+	"md": 0.5rem,
+	"lg": 0.75rem,
+	"xl": 1rem,
+	"circle": 624.9375rem,
+);
+
+/* 2.3 OUTLINE
+/––––––––––––––––––––––––------------ */
+/// Outline offset and width
+$outline: (
+	"offset": calc(0.125rem * -1),
+	"width": 0.125rem,
+	"shadow": inset 0 0 0 0.1875rem,
+);
+
+/* ======================================================
+  3.0 RESPONSIVE
+====================================================== */
+
+/* 3.1 BREAKPOINTS
+/––––––––––––––––––––––––------------ */
+$breakpoints: (
+	"xs": 36rem,
+	"sm": 48rem,
+	"md": 64rem,
+	"lg": 80rem,
+	"xl": 90rem,
+	"2xl": 120rem,
+);

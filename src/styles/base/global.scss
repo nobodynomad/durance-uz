@@ -1,0 +1,161 @@
+@use "../abstracts/functions/get-token" as *;
+@use "../abstracts/tokens/typography" as type;
+
+@each $name, $weight in ("Light": 300, "Regular": 400, "Medium": 500) {
+	@font-face {
+		font-family: "Bounded";
+		src: url("../fonts/Bounded-#{$name}.otf") format("opentype");
+		font-style: normal;
+		font-weight: $weight;
+		font-display: swap;
+	}
+}
+
+@each $family, $file, $weights in ("Jost", "Jost", 100 900), ("Playfair Display", "PlayfairDisplay", 400 900) {
+	@each $style, $suffix in (normal: "", italic: "-Italic") {
+		@font-face {
+			font-family: $family;
+			src: url("../fonts/#{$file}#{$suffix}-VariableFont_wght.ttf") format("truetype");
+			font-style: $style;
+			font-weight: $weights;
+			font-display: swap;
+		}
+	}
+}
+
+/* ======================================================
+  1.0 LAYOUT
+====================================================== */
+body {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-block-size: 100vh;
+	@include type.text-style("body");
+	color: get-token("color", "foreground", "neutral", 1);
+	background-color: get-token("color", "background", "neutral", 1, "rest");
+
+	& > :where(header, main, footer) {
+		flex: 0 0 auto;
+	}
+
+	& > :where(main) {
+		flex-grow: 1;
+	}
+}
+
+/* ======================================================
+  2.0 TYPOGRAPHY
+====================================================== */
+
+/* 2.1 HEADINGS
+/––––––––––––––––––––––––------------ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: get-token("color", "foreground", "neutral", 1);
+}
+
+h1 {
+	@include type.text-style("display");
+}
+
+h2 {
+	@include type.text-style("title");
+}
+
+h3 {
+	@include type.text-style("heading");
+}
+
+h4,
+h5,
+h6 {
+	@include type.text-style("control");
+	font-weight: var(--type-label-weight);
+}
+
+/* 2.2 INLINE TEXT
+/––––––––––––––––––––––––------------ */
+::placeholder {
+	color: get-token("color", "foreground", "neutral", 3);
+	opacity: 1;
+}
+
+strong,
+b {
+	font-weight: get-token("font-weight", "normal");
+	color: get-token("color", "foreground", "neutral", 1);
+}
+
+em,
+i {
+	font-style: italic;
+}
+
+mark {
+	padding: get-token("space", 025) get-token("space", 050);
+	background-color: get-token("color", "background", "accent", 2, "rest");
+	border-radius: 2px;
+}
+
+/* 2.3 LISTS
+/––––––––––––––––––––––––------------ */
+
+ul,
+ol {
+	list-style-position: inside;
+}
+
+/* 2.4 CODE BLOCKS
+/––––––––––––––––––––––––------------ */
+code {
+	padding: get-token("space", 025) get-token("space", 050);
+	@include type.text-style("label");
+	font-family: get-token("font-family", "code");
+	color: get-token("color", "foreground", "neutral", 1);
+	background-color: get-token("color", "background", "neutral", 2, "rest");
+	border-radius: get-token("border-radius", "sm");
+}
+
+pre {
+	padding: get-token("space", 300);
+	overflow-x: auto;
+	@include type.text-style("label");
+	font-family: get-token("font-family", "code");
+	background-color: get-token("color", "background", "neutral", 2, "rest");
+	border-radius: get-token("border-radius", "md");
+
+	code {
+		padding: 0;
+		font: inherit;
+		background: none;
+	}
+}
+
+/* 2.4 MEDIA
+/––––––––––––––––––––––––------------ */
+figure {
+	img {
+		border-radius: get-token("border-radius", "md");
+	}
+
+	figcaption {
+		margin-block-start: get-token("space", 100);
+		@include type.text-style("caption");
+		font-style: italic;
+		color: get-token("color", "foreground", "neutral", 2);
+		text-align: center;
+	}
+}
+
+/* 2.4 DIVIDERS
+/––––––––––––––––––––––––------------ */
+hr {
+	border: 0;
+	border-block-start: get-token("border-width", "default") solid
+		get-token("color", "border", "neutral", 2);
+}

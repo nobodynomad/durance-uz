@@ -1,0 +1,111 @@
+@use "../abstracts/tokens/typography" as type;
+@use "../abstracts/functions/get-token" as *;
+@use "../abstracts/mixins/focus-visible" as *;
+@use "../abstracts/mixins/transition" as *;
+
+/* ======================================================
+  1.0 BASE STYLES
+====================================================== */
+
+/* 1.1 WRAPPER
+/––––––––––––––––––––––––------------ */
+.form-control {
+	--form-control-space: #{get-token("space", 050)};
+
+	display: flex;
+	flex-direction: column;
+	border: 0;
+
+	> * {
+		margin-block: 0;
+	}
+
+	> * + * {
+		/// --form-control-item-space allows individual elements to override spacing
+		/// Falls back to --form-control-space (container-level) if not set
+		margin-block-start: var(--form-control-item-space, var(--form-control-space, 1rem));
+	}
+}
+
+/* 1.2 LEGEND
+/––––––––––––––––––––––––------------ */
+.form-control__legend {
+	display: block;
+	@include type.text-style("control");
+}
+
+/* 1.3 LABEL
+/––––––––––––––––––––––––------------ */
+.form-control__label {
+	position: relative;
+	display: block;
+	inline-size: fit-content;
+	font: var(--type-field-label-font);
+	letter-spacing: var(--type-label-tracking);
+	color: get-token("color", "foreground", "neutral", 2);
+
+	// Required
+	.form-control[data-required] &::after {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: calc(100% + get-token("space", 050));
+		color: get-token("color", "foreground", "danger");
+		content: "*";
+	}
+}
+
+/* 1.5 HINT
+/––––––––––––––––––––––––------------ */
+.form-control__hint {
+	display: block;
+	@include type.text-style("caption");
+	color: get-token("color", "foreground", "neutral", 2);
+
+	:is(.form-control__label, .form-control__legend) + & {
+		--form-control-item-space: 0;
+	}
+}
+
+/* 1.6 LIST
+/––––––––––––––––––––––––------------ */
+.form-control__list {
+	--form-control-item-space: #{get-token("space", 100)};
+
+	display: flex;
+	flex-direction: column;
+}
+
+/* 1.7 VALIDATION
+/––––––––––––––––––––––––------------ */
+.form-control__validation {
+	display: inline-flex;
+	gap: get-token("space", 050);
+	align-items: start;
+	@include type.text-style("caption");
+	color: get-token("color", "foreground", "neutral", 2);
+
+	&[data-validation-status] {
+		padding: get-token("space", 050) get-token("space", 100);
+		border: get-token("border-width", "default") solid;
+		border-radius: get-token("border-radius", "sm");
+	}
+}
+
+.form-control__validation-icon {
+	--icon-size: #{get-token("icon-size", "sm")};
+}
+
+@each $state, $scale in ("success": "success", "warning": "attention", "error": "danger", "info": "info") {
+	:is(.form-control__validation, .input-text, .select, .textarea)[data-validation-status="#{$state}"] {
+		background-color: get-token("color", "background", $scale, 2, "rest");
+		border-color: get-token("color", "border", $scale, 2);
+	}
+
+	.form-control__validation[data-validation-status="#{$state}"] {
+		color: get-token("color", "foreground", $scale);
+
+		.form-control__validation-icon {
+			--icon-color: #{get-token("color", "foreground", "#{$scale}-icon")};
+		}
+	}
+}

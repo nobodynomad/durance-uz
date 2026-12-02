@@ -1,0 +1,49 @@
+////
+/// Focus Visible Mixin
+///
+/// This mixin provides consistent, accessible focus styling for interactive
+/// elements throughout the design system. It applies standardized outline
+/// and offset values using design tokens to ensure WCAG-compliant focus
+/// indicators across all components.
+///
+/// @group Mixins
+/// @since 0.0.1
+////
+
+@use "../functions/get-token" as *;
+
+/// Apply standard focus outline styles to an element
+///
+/// Creates a solid outline with design system tokens for width, color, and offset.
+/// Resets box-shadow to prevent conflicts with other styles.
+///
+/// @example scss
+///   .button {
+///     &:focus-visible {
+///       @include focus-visible;
+///     }
+///   }
+@mixin focus-visible($width: get-token("focus", "width"), $offset: get-token("focus", "offset")) {
+	outline-width: $width;
+	outline-style: solid;
+	outline-color: get-token("color", "focus", "outline-color");
+	outline-offset: $offset;
+	box-shadow: none;
+}
+
+/// Apply enhanced focus styles with additional shadow emphasis
+///
+/// Adds a box-shadow layer for stronger visual focus indication.
+/// Should be used in combination with the base focus-visible mixin
+/// or when additional emphasis is needed for complex components.
+///
+/// @example scss
+///   .input-wrapper {
+///     &:focus-within {
+///       @include focus-visible;
+///       @include focus-visible-emphasis;
+///     }
+///   }
+@mixin focus-visible-emphasis() {
+	box-shadow: get-token("focus", "shadow") get-token("color", "focus", "shadow-color");
+}

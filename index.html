@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="ru" data-theme="custom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morph UI Kit — тема и компоненты</title>
+  <link rel="stylesheet" href="assets/styles/main.css">
+  <link rel="stylesheet" href="theme.css" id="project-theme">
+  <link rel="stylesheet" href="guide.css">
+  <script src="assets/scripts/main.js" defer></script>
+  <script src="studio.js" defer></script>
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <header class="guide-header"><div class="guide-wrap">
+    <a class="text-heading" href="index.html">Morph UI Kit</a>
+    <nav class="cluster text-label" aria-label="Разделы">
+      <a href="palette.html">Палитра</a><a href="#components">Компоненты</a><a href="#icons">Иконки</a><a href="starter.html">Пример страницы</a><a href="durance/">Витрина Durance</a>
+    </nav>
+  </div></header>
+  <main class="guide-wrap">
+    <section class="guide-section" id="theme" aria-labelledby="theme-title">
+      <h1 id="theme-title">Тема проекта</h1>
+      <p class="guide-lead">Настройте палитру и шрифты для страниц своего сайта.</p>
+      <form class="theme-form" id="theme-form">
+        <div class="palette-entry">
+          <div class="palette-sample" aria-hidden="true"><i></i><i></i><i></i></div>
+          <a class="link" href="palette.html">Открыть палитру</a>
+        </div>
+        <fieldset><legend class="text-heading">Типографика</legend>
+          <label><span>Заголовки</span><select name="font-heading"></select></label>
+          <label><span>Основной текст</span><select name="font-body"></select></label>
+          <label><span>Масштаб</span><select name="root-size"></select></label>
+        </fieldset>
+        <div class="theme-actions">
+          <button class="btn btn--primary" type="submit">Сохранить шрифты</button>
+          <button class="btn btn--ghost" type="reset">Отменить изменения</button>
+        </div>
+        <p id="type-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="guide-section" id="components" aria-labelledby="components-title">
+      <h2 id="components-title">Компоненты</h2>
+      <nav class="component-nav text-label" aria-label="Примеры компонентов">
+        <a href="#button-section">Кнопки</a><a href="#input-section">Поля</a><a href="#form-control-section">Формы</a><a href="#tabs-section">Вкладки</a><a href="#accordion-section">Аккордеоны</a><a href="#dropdown-section">Меню</a><a href="#modal-section">Модальные окна</a><a href="#drawer-section">Боковые панели</a><a href="#tag-section">Метки</a><a href="#link-section">Ссылки</a><a href="#table-section">Таблицы</a><a href="#prose-section">Статья</a>
+      </nav>
+      <div class="guide-examples">
+<!-- Accordion -->
+<section class="wrapper region" aria-labelledby="accordion-section">
+	<div class="stack" style="--stack-space: 2rem">
+		<h2 id="accordion-section">Accordion</h2>
+		<p style="--stack-item-space: 1rem; max-inline-size: 55ch;">
+			An accordion allows users to toggle the display of content by expanding or collapsing sections.
+		</p>
+		<div class="cluster" style="--cluster-gap: 4rem; --cluster-align: start;">
+			<!-- Single -->
+			<div class="stack" style="inline-size: 32rem;">
+				<h3>Single</h3>
+				<p>Only one panel can be expanded.</p>
+				<hr>
+				<div class="accordion" data-accordion-type="single">
+					<div class="accordion__item">
+						<h3>
+							<button class="accordion__item-trigger" aria-expanded="true">
+								<span>Accordion Header 1</span>
+								<svg class="accordion__item-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-chevron-right-regular"></use></svg>
+							</button>
+						</h3>
+						<div class="accordion__item-content">
+							<p>
+								Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, eius. Nihil exercitationem temporibus
+								totam unde!
+							</p>
+						</div>
+					</div>
+
+					<div class="accordion__item">
+						<h3>
+							<button class="accordion__item-trigger">
+								<span>Accordion Header 2</span>
+								<svg class="accordion__item-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-chevron-right-regular"></use></svg>
+							</button>
+						</h3>
+						<div class="accordion__item-content">
+							<p>
+								Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, eius. Nihil exercitationem temporibus
+								totam unde!
+							</p>
+						</div>
+					</div>
+
+					<div class="accordion__item">
+						<h3>
+							<button class="accordion__item-trigger">
+								<span>Accordion Header 3</span>
+								<svg class="accordion__item-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-chevron-right-regular"></use></svg>
+							</button>
+						</h3>
+						<div class="accordion__item-content">
+							<p>
+								Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, eius. Nihil exercitationem temporibus
+								totam unde!
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Multiple -->
+			<div class="stack" style="inline-size: 32rem;">
+				<h3>Multiple</h3>
+				<p>An accordion supports multiple panels expanded simultaneously.</p>
+				<hr>
+				<div class="accordion" data-accordion-type="multiple">
+					<div class="accordion__item">
+						<h3>
+							<button class="accordion__item-trigger" aria-expanded="true">
+								<span>Accordion Header 1</span>
+								<svg class="accordion__item-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-chevron-right-regular"></use></svg>
+							</button>
+						</h3>
+						<div class="accordion__item-content">
+							<p>
+								Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, eius. Nihil exercitationem temporibus
+								totam unde!
+							</p>
+						</div>
+					</div>
+
+					<div class="accordion__item">
+						<h3>
+							<button class="accordion__item-trigger" aria-expanded="true">
+								<span>Accordion Header 2</span>
+								<svg class="accordion__item-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-chevron-right-regular"></use></svg>
+							</button>
+						</h3>
+						<div class="accordion__item-content">
+							<p>
+								Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, eius. Nihil exercitationem temporibus
+								totam unde!
+							</p>
+						</div>
+					</div>
+
+					<div class="accordion__item">
+						<h3>
+							<button class="accordion__item-trigger">
+								<span>Accordion Header 3</span>
+								<svg class="accordion__item-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-chevron-right-regular"></use></svg>
+							</button>
+						</h3>
+						<div class="accordion__item-content">
+							<p>
+								Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, eius. Nihil exercitationem temporibus
+								totam unde!
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<hr>
+
+<!-- Dropdown/Modal/Drawer -->
+<div class="wrapper region" style="padding-block-end: calc(4rem + 7.5rem)">
+	<div class="cluster" style="--cluster-gap: 4rem; --cluster-align: start;">
+		<!-- Dropdown -->
+		<section class="stack" aria-labelledby="dropdown-section" style="inline-size: 20rem;">
+			<h2 id="dropdown-section">Dropdown</h2>
+			<p>
+				The dropdown component can be used to show a list of menu items when clicking on an element such as a button.
+			</p>
+			<hr>
+			<button class="btn" data-dropdown-target="dropdown-1">
+				<span class="btn__label">Dropdown</span>
+				<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-chevron-down-regular"></use></svg>
+			</button>
+			<div id="dropdown-1" class="dropdown">
+				<div class="stack" style="--stack-space: 0.5rem; padding: 0.5rem;">
+					<a href="#dropdown-section" class="link link--subtle">Menu item 1</a>
+					<a href="#dropdown-section" class="link link--subtle">Menu item 2</a>
+					<a href="#dropdown-section" class="link link--subtle">Menu item 3</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Modal -->
+		<section class="stack" aria-labelledby="modal-section" style="inline-size: 20rem;">
+			<h2 id="modal-section">Modal</h2>
+			<p>
+				The modal component can be used as an interactive dialog on top of the main content area of the website.
+			</p>
+			<hr>
+			<button class="btn" data-modal-target="modal-1">
+				<span class="btn__label">Open modal</span>
+			</button>
+
+			<!-- Modal window -->
+			<div id="modal-1" class="modal" aria-labelledby="modal-title" data-modal-backdrop="static">
+				<div class="modal__backdrop"></div>
+				<div class="modal__wrapper">
+					<button class="modal__close | btn btn--icon btn--ghost" data-modal-hide="modal-1" aria-label="Close modal">
+						<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-dismiss-regular"></use></svg>
+					</button>
+					<div class="stack" style="--stack-space: 1.5rem;">
+						<h3 id="modal-title">Terms of Service</h3>
+						<hr>
+						<p>
+							With less than a month to go before the European Union enacts new consumer privacy laws for its
+							citizens, companies around the world are updating their terms of service agreements to comply.
+						</p>
+						<div class="cluster">
+							<button class="btn btn--primary" data-modal-hide="modal-1">
+								<span class="btn__label">I accept</span>
+							</button>
+							<button class="btn" data-modal-hide="modal-1">
+								<span class="btn__label">Decline</span>
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Drawer -->
+		<section class="stack" aria-labelledby="drawer-section" style="inline-size: 20rem;">
+			<h2 id="drawer-section">Drawer</h2>
+			<p>
+				Use the Drawer component (or “off-canvas”) to show a fixed element relative to the document page from any side.
+			</p>
+			<hr>
+			<button class="btn" data-drawer-target="drawer-1">
+				<span class="btn__label">Open drawer</span>
+			</button>
+
+			<!-- Drawer window -->
+			<div id="drawer-1" class="drawer" aria-labelledby="drawer-title" style="--stack-item-space: 0;">
+				<div class="drawer__backdrop"></div>
+				<div class="drawer__wrapper">
+					<button class="drawer__close | btn btn--icon btn--ghost" data-drawer-hide="drawer-1"
+						aria-label="Close drawer">
+						<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-dismiss-regular"></use></svg>
+					</button>
+					<div class="stack" style="--stack-item-space: 1.5rem;">
+						<h3 id="drawer-title">Terms of Service</h3>
+						<hr>
+						<p>
+							With less than a month to go before the European Union enacts new consumer privacy laws for its
+							citizens, companies around the world are updating their terms of service agreements to comply.
+						</p>
+						<div class="cluster">
+							<button class="btn btn--primary" data-drawer-hide="drawer-1">
+								<span class="btn__label">I accept</span>
+							</button>
+							<button class="btn" data-drawer-hide="drawer-1">
+								<span class="btn__label">Decline</span>
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+</div>
+
+<hr>
+
+<!-- Tag -->
+<section class="wrapper region" aria-labelledby="tag-section">
+	<div class="stack" style="--stack-space: 2rem">
+		<h2 id="tag-section">Tag</h2>
+		<p style="--stack-item-space: 1rem; max-inline-size: 55ch;">
+			A tag labels UI objects for quick recognition and navigation.
+		</p>
+		<div class="cluster" style="--cluster-gap: 4rem; --cluster-align: start;">
+			<!-- Simple tag -->
+			<div class="stack" style="inline-size: 20rem;">
+				<h3>Styles</h3>
+				<hr>
+				<a class="tag">
+					<span class="tag__label">Default</span>
+				</a>
+				<a class="tag" aria-disabled="true">
+					<span class="tag__label">Disabled</span>
+				</a>
+			</div>
+			<div class="stack" style="inline-size: 20rem;">
+				<h3>With icon</h3>
+				<hr>
+				<a class="tag">
+					<svg class="tag__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-clock-regular"></use></svg>
+					<span class="tag__label">2 minutes ago</span>
+				</a>
+				<a class="tag" aria-disabled="true">
+					<svg class="tag__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-clock-regular"></use></svg>
+					<span class="tag__label">2 minutes ago</span>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<hr>
+
+<!-- Button -->
+<section class="wrapper region" aria-labelledby="button-section">
+	<div class="stack" style="--stack-space: 2rem">
+		<h2 id="button-section">Button</h2>
+		<p style="--stack-item-space: 1rem; max-inline-size: 55ch;">Button is used to initiate actions on a page or form.
+		</p>
+		<div class="cluster" style="--cluster-gap: 4rem; --cluster-align: start;">
+			<!-- Simple button -->
+			<div class="stack" style="inline-size: 20rem;">
+				<h3>Styles</h3>
+				<hr>
+				<button class="btn">
+					<span class="btn__label">Default</span>
+				</button>
+				<button class="btn btn--primary">
+					<span class="btn__label">Primary</span>
+				</button>
+				<button class="btn btn--secondary" type="button">
+					<span class="btn__label">Secondary</span>
+				</button>
+				<button class="btn btn--ghost">
+					<span class="btn__label">Ghost</span>
+				</button>
+				<button class="btn" disabled>
+					<span class="btn__label">Disabled</span>
+				</button>
+			</div>
+
+			<!-- With Icon -->
+			<div class="stack" style="inline-size: 20rem;">
+				<h3>With icon</h3>
+				<hr>
+				<button class="btn">
+					<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-delete-regular"></use></svg>
+					<span class="btn__label">Default</span>
+				</button>
+				<button class="btn btn--primary">
+					<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-delete-regular"></use></svg>
+					<span class="btn__label">Primary</span>
+				</button>
+				<button class="btn btn--secondary" type="button">
+					<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-delete-regular"></use></svg>
+					<span class="btn__label">Secondary</span>
+				</button>
+				<button class="btn btn--ghost">
+					<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-delete-regular"></use></svg>
+					<span class="btn__label">Ghost</span>
+				</button>
+				<button class="btn" disabled>
+					<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-delete-regular"></use></svg>
+					<span class="btn__label">Disabled</span>
+				</button>
+			</div>
+
+			<!-- Icon only -->
+			<div class="stack" style="inline-size: 20rem;">
+				<h3>Icon only</h3>
+				<hr>
+				<button class="btn btn--icon" data-tooltip-target="delete-1" data-tooltip-placement="right"
+					aria-label="Delete file">
+					<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-delete-regular"></use></svg>
+				</button>
+				<button class="btn btn--icon btn--primary" data-tooltip-target="delete-2" data-tooltip-placement="right"
+					aria-label="Delete file">
+					<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-delete-regular"></use></svg>
+				</button>
+				<button class="btn btn--icon btn--secondary" type="button" data-tooltip-target="delete-secondary" data-tooltip-placement="right"
+					aria-label="Delete file">
+					<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-delete-regular"></use></svg>
+				</button>
+				<button class="btn btn--icon btn--ghost" data-tooltip-target="delete-3" data-tooltip-placement="right"
+					aria-label="Delete file">
+					<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-delete-regular"></use></svg>
+				</button>
+				<button class="btn btn--icon" aria-label="Delete file" disabled>
+					<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-delete-regular"></use></svg>
+				</button>
+
+				<!-- Tooltips -->
+				<span id="delete-1" class="tooltip" role="tooltip">Delete file</span>
+				<span id="delete-2" class="tooltip" role="tooltip">Delete file</span>
+				<span id="delete-secondary" class="tooltip" role="tooltip">Delete file</span>
+				<span id="delete-3" class="tooltip" role="tooltip">Delete file</span>
+			</div>
+		</div>
+	</div>
+</section>
+
+<hr>
+
+<!-- Input -->
+<section class="wrapper region" aria-labelledby="input-section">
+	<div class="stack" style="--stack-space: 2rem">
+		<h2 id="input-section">Input</h2>
+		<p style="--stack-item-space: 1rem; max-inline-size: 55ch;">Text input is used to set a value that is a single line
+			of text.</p>
+		<div class="cluster" style="--cluster-gap: 4rem; --cluster-align: start;">
+			<!-- Stories -->
+			<div class="stack" style="inline-size: 20rem;">
+				<h3>Stories</h3>
+				<hr>
+				<!-- Default input -->
+				<div class="form-control">
+					<label for="demo-text-1" class="form-control__label">Default input</label>
+					<div class="input-text">
+						<input type="text" class="input-text__input" placeholder="Placeholder text" id="demo-text-1">
+					</div>
+				</div>
+
+				<!-- With leading icon -->
+				<div class="form-control">
+					<label for="demo-text-2" class="form-control__label">Full name</label>
+					<div class="input-text">
+						<svg class="input-text__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-person-regular"></use></svg>
+						<input type="text" class="input-text__input" placeholder="John Smith" id="demo-text-2">
+					</div>
+					<span class="form-control__hint">An input with a decorative leading icon.</span>
+				</div>
+
+				<!-- With trailing icon -->
+				<div class="form-control">
+					<label for="demo-text-3" class="form-control__label">Full name</label>
+					<div class="input-text">
+						<input type="text" class="input-text__input" placeholder="John Smith" id="demo-text-3">
+						<svg class="input-text__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-person-regular"></use></svg>
+					</div>
+					<span class="form-control__hint">An input with a decorative trailing icon.</span>
+				</div>
+
+				<!-- Disabled -->
+				<div class="form-control">
+					<label for="demo-text-4" class="form-control__label">Disabled input</label>
+					<div class="input-text">
+						<input type="text" class="input-text__input" placeholder="Placeholder text" disabled id="demo-text-4">
+					</div>
+				</div>
+			</div>
+
+			<!-- Interactive Actions -->
+			<div class="stack" style="inline-size: 20rem;">
+				<h3>Interactive actions</h3>
+				<hr>
+				<!-- Clear input -->
+				<div class="form-control">
+					<label for="demo-text-5" class="form-control__label">Clear input</label>
+					<div class="input-text">
+						<input type="text" class="input-text__input" value="Some text" placeholder="Type something" id="demo-text-5">
+						<button type="button" class="input-text__action" data-input-action="clear" aria-label="Clear input" hidden>
+							<svg class="input-text__action-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-dismiss-circle-regular"></use></svg>
+						</button>
+					</div>
+				</div>
+
+				<!-- Toggle password -->
+				<div class="form-control">
+					<label for="demo-text-6" class="form-control__label">Password toggle</label>
+					<div class="input-text">
+						<input type="password" class="input-text__input" value="password" id="demo-text-6">
+						<button type="button" class="input-text__action" data-input-action="toggle" aria-label="Show password">
+							<svg class="input-text__action-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-eye-regular"></use></svg>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Form control -->
+<section class="wrapper region" aria-labelledby="form-control-section">
+	<div class="stack" style="--stack-space: 2rem;">
+		<h2 id="form-control-section">Form control</h2>
+		<p style="--stack-item-space: 1rem; max-inline-size: 55ch;">FormControl displays a labelled input and optionally
+			associated validation text and/or hint text.</p>
+
+		<div class="cluster" style="--cluster-gap: 4rem; --cluster-align: start;">
+			<!-- Stories -->
+			<div class="stack" style="inline-size: 20rem;">
+				<h3>Stories</h3>
+				<hr>
+				<!-- Default -->
+				<div class="form-control">
+					<label for="input-default" class="form-control__label">Example field</label>
+					<div class="input-text">
+						<input type="text" id="input-default" name="input-default" class="input-text__input">
+					</div>
+					<span class="form-control__hint">This is example hint</span>
+				</div>
+				<!-- Required -->
+				<div class="form-control" data-required>
+					<label for="input-required" class="form-control__label">Required field</label>
+					<div class="input-text">
+						<input type="text" id="input-required" name="input-required" class="input-text__input">
+					</div>
+					<span class="form-control__hint">This is required filed</span>
+				</div>
+			</div>
+
+			<!-- Validation -->
+			<div class="stack" style="inline-size: 20rem;">
+				<h3>Validation</h3>
+				<hr>
+				<!-- Success -->
+				<div class="form-control">
+					<label for="input-success" class="form-control__label">Success state</label>
+					<div class="input-text" data-validation-status="success">
+						<input type="text" id="input-success" name="input-success" class="input-text__input">
+					</div>
+					<span class="form-control__validation" data-validation-status="success">
+						<svg class="form-control__validation-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-checkmark-circle-filled"></use></svg>
+						<span>This is success message</span>
+					</span>
+				</div>
+				<!-- Warning -->
+				<div class="form-control">
+					<label for="input-warning" class="form-control__label">Warning state</label>
+					<div class="input-text" data-validation-status="warning">
+						<input type="text" id="input-warning" name="input-warning" class="input-text__input">
+					</div>
+					<span class="form-control__validation" data-validation-status="warning">
+						<svg class="form-control__validation-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-warning-filled"></use></svg>
+						<span>This is warning message</span>
+					</span>
+				</div>
+				<!-- Error -->
+				<div class="form-control">
+					<label for="input-error" class="form-control__label">Error state</label>
+					<div class="input-text" data-validation-status="error">
+						<input type="text" id="input-error" name="input-error" class="input-text__input">
+					</div>
+					<span class="form-control__validation" data-validation-status="error">
+						<svg class="form-control__validation-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-error-circle-filled"></use></svg>
+						<span>This is error message</span>
+					</span>
+				</div>
+			</div>
+
+			<!-- Components -->
+			<div class="stack" style="inline-size: 20rem;">
+				<h3>Components</h3>
+				<hr>
+				<!-- Input -->
+				<div class="form-control">
+					<label for="input-input" class="form-control__label">Input</label>
+					<div class="input-text">
+						<input type="text" id="input-input" name="input-input" class="input-text__input">
+					</div>
+				</div>
+				<!-- Textarea -->
+				<div class="form-control">
+					<label for="textarea" class="form-control__label">Textarea</label>
+					<textarea id="textarea" name="message" class="textarea" rows="2"></textarea>
+				</div>
+				<!-- Select -->
+				<div class="form-control">
+					<label for="select" class="form-control__label">Select</label>
+					<div class="select">
+						<select id="select" name="select" class="select__input">
+							<option value="">Choose option</option>
+							<option value="1">Option 1</option>
+							<option value="2">Option 2</option>
+							<option value="3">Option 3</option>
+							<option value="4">Option 4</option>
+						</select>
+						<svg class="select__icon icon icon--md" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-chevron-down-regular"></use></svg>
+					</div>
+				</div>
+				<!-- Radio group -->
+				<fieldset class="form-control">
+					<legend class="form-control__label">Radio group</legend>
+					<span class="form-control__hint">You can choose one option</span>
+					<div class="form-control__list">
+						<div class="radio">
+							<input type="radio" id="radio-1" name="radio-group" value="radio-1" class="radio__input" checked>
+							<span class="radio__box"></span>
+							<label for="radio-1" class="radio__label">Option 1</label>
+						</div>
+						<div class="radio">
+							<input type="radio" id="radio-2" name="radio-group" value="radio-2" class="radio__input">
+							<span class="radio__box"></span>
+							<label for="radio-2" class="radio__label">Option 2</label>
+						</div>
+					</div>
+				</fieldset>
+				<!-- Checkbox group -->
+				<fieldset class="form-control">
+					<legend class="form-control__label">Checkbox group</legend>
+					<span class="form-control__hint">You can choose multiple options</span>
+					<div class="form-control__list">
+						<div class="checkbox">
+							<input type="checkbox" id="checkbox-1" name="checkbox-group" value="checkbox-1" class="checkbox__input"
+								checked>
+							<span class="checkbox__box">
+								<svg class="checkbox__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-checkmark-filled"></use></svg>
+							</span>
+							<label for="checkbox-1" class="checkbox__label">Option 1</label>
+						</div>
+						<div class="checkbox">
+							<input type="checkbox" id="checkbox-2" name="checkbox-group" value="checkbox-2" class="checkbox__input">
+							<span class="checkbox__box">
+								<svg class="checkbox__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-checkmark-filled"></use></svg>
+							</span>
+							<label for="checkbox-2" class="checkbox__label">Option 2</label>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+		</div>
+	</div>
+</section>
+
+<hr>
+
+<!-- Link -->
+<section class="wrapper region" aria-labelledby="link-section">
+	<div class="stack" style="--stack-space: 2rem">
+		<h2 id="link-section">Link</h2>
+		<p style="--stack-item-space: 1rem; max-inline-size: 55ch;">
+			Links allow users to navigate between different locations. They can be used as standalone controls or inline with
+			text.
+		</p>
+		<div class="cluster" style="--cluster-gap: 4rem;">
+			<a href="#link-section" class="link">Default link</a>
+			<a href="#link-section" class="link link--subtle">Subtle link</a>
+			<a href="#link-section" class="link link--inline">Inline link</a>
+			<div style="padding: 1rem; background-color: var(--clr-background-accent-1-rest); border-radius: 0.25rem;">
+				<a href="#link-section" class="link link--on-emphasis">Link on emphasis</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<hr>
+
+<!-- Table -->
+<section class="wrapper region" aria-labelledby="table-section">
+	<div class="stack" style="--stack-space: 2rem">
+		<h2 id="table-section">Table</h2>
+		<p style="--stack-item-space: 1rem; max-inline-size: 55ch;">
+			Use the table component to show text, images, links, and other elements inside a structured set of data made up of
+			rows and columns of table cells
+		</p>
+		<table>
+			<thead>
+				<tr>
+					<th>Уровень</th>
+					<th>Обычный текст</th>
+					<th>Крупный текст</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>AA</td>
+					<td>4.5:1</td>
+					<td>3:1</td>
+				</tr>
+				<tr>
+					<td>AAA</td>
+					<td>7:1</td>
+					<td>4.5:1</td>
+				</tr>
+			</tbody>
+		</table>
+
+	</div>
+</section>
+
+<hr>
+
+<!-- Tabs -->
+<section class="wrapper region" aria-labelledby="tabs-section">
+	<div class="stack" style="--stack-space: 2rem">
+		<h2 id="tabs-section">Tabs</h2>
+		<p style="--stack-item-space: 1rem; max-inline-size: 55ch;">
+			Use these responsive tabs components to create a secondary navigational hierarchy for your website or toggle
+			content inside a container
+		</p>
+
+		<div class="tabs" style="inline-size: 40rem;">
+			<div class="tabs__list">
+				<button class="tabs__trigger">
+					<svg class="tabs__trigger-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-person-regular"></use></svg>
+					<span class="tabs__trigger-label">User</span>
+				</button>
+				<button class="tabs__trigger">
+					<svg class="tabs__trigger-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-document-regular"></use></svg>
+					<span class="tabs__trigger-label">Documents</span>
+				</button>
+				<button class="tabs__trigger">
+					<svg class="tabs__trigger-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-info-regular"></use></svg>
+					<span class="tabs__trigger-label">Info</span>
+				</button>
+			</div>
+			<div class="tabs__panels">
+				<div class="tabs__panel">
+					<p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Excepturi ut, facilis, maxime nesciunt quibusdam
+						adipisci ipsam molestias numquam dolorem veniam sequi quo reiciendis. Nulla, dolores.</p>
+				</div>
+				<div class="tabs__panel">
+					<p>
+						Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, repellendus nostrum. Natus praesentium in
+						rerum?
+					</p>
+				</div>
+				<div class="tabs__panel">
+					<p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Excepturi ut, facilis, maxime nesciunt quibusdam
+						adipisci ipsam molestias numquam dolorem veniam sequi quo reiciendis. Nulla, dolores.</p>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</section>
+
+<hr>
+
+<!-- Prose -->
+<section class="wrapper region" aria-labelledby="prose-section">
+	<div class="stack" style="--stack-space: 2rem;">
+		<h2 id="prose-section">Prose</h2>
+		<p style="--stack-item-space: 1rem; max-inline-size: 55ch;">
+			A preview of the theme’s typography and rich text styles.
+		</p>
+		<div class="accordion" data-accordion-type="single" style="max-inline-size: 80ch;">
+			<div class="accordion__item">
+				<h3>
+					<button class="accordion__item-trigger">
+						<span>Expand article</span>
+						<svg class="accordion__item-icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-chevron-right-regular"></use></svg>
+					</button>
+				</h3>
+				<div class="accordion__item-content">
+					<div class="stack" style="--stack-space: 2rem;">
+						<hr>
+						<article class="prose" lang="ru">
+							<h1>Современные подходы к веб-разработке</h1>
+							<p>Веб-разработка прошла долгий путь от простых статических страниц до сложных интерактивных приложений. В
+								этой
+								статье мы рассмотрим ключевые принципы и практики, которые помогут создавать качественные и доступные
+								веб-сайты.
+							</p>
+							<h2>Основы типографики в вебе</h2>
+							<p>Типографика — это искусство и техника оформления текста. Хорошая типографика делает контент более
+								читаемым и
+								приятным для восприятия. <strong>Правильный выбор шрифтов, размеров и отступов</strong> критически важен
+								для
+								пользовательского опыта.</p>
+							<p>Существует несколько ключевых аспектов, которые необходимо учитывать при работе с типографикой:</p>
+							<ul>
+								<li>Размер шрифта должен быть достаточно большим для комфортного чтения (минимум 16px для основного
+									текста)
+								</li>
+								<li>Межстрочный интервал влияет на удобство чтения длинных текстов</li>
+								<li>Оптимальная длина строки составляет 60-75 символов</li>
+								<li>Контрастность текста и фона должна соответствовать стандартам <em>WCAG 2.1</em></li>
+							</ul>
+							<h3>Выбор шрифтов</h3>
+							<p>При выборе шрифтов для веб-проекта следует учитывать не только эстетику, но и практичность.
+								Веб-безопасные
+								шрифты гарантируют корректное отображение на всех устройствах, в то время как кастомные шрифты позволяют
+								создать
+								уникальный визуальный стиль.</p>
+							<blockquote>
+								<p>Типографика — это то, что стоит между читателем и информацией. Хорошая типографика незаметна, плохая
+									—
+									раздражает.</p>
+								<cite>Роберт Брингхерст</cite>
+							</blockquote>
+							<h3>Иерархия заголовков</h3>
+							<p>Правильная иерархия заголовков помогает структурировать контент и улучшает как визуальное восприятие,
+								так и
+								доступность для скринридеров.</p>
+							<h4>Практические рекомендации</h4>
+							<p>Используйте заголовки последовательно, не пропуская уровни. Например, после <code>h2</code> должен идти
+								<code>h3</code>, а не <code>h4</code>. Это важно для семантической структуры документа.
+							</p>
+							<ol>
+								<li>Всегда начинайте страницу с <code>h1</code></li>
+								<li>Используйте только один <code>h1</code> на странице</li>
+								<li>Не выбирайте заголовки по внешнему виду — используйте CSS для стилизации</li>
+								<li>Каждый заголовок должен быть осмысленным и описательным</li>
+							</ol>
+							<h2>Работа с цветом и контрастностью</h2>
+							<p>Цвет играет важную роль в веб-дизайне, но его использование должно быть продуманным. Недостаточный
+								контраст
+								между текстом и фоном может сделать контент нечитаемым для людей с нарушениями зрения.</p>
+							<h3>Стандарты WCAG</h3>
+							<p>Web Content Accessibility Guidelines (WCAG) устанавливают минимальные требования к контрастности:</p>
+							<table>
+								<thead>
+									<tr>
+										<th>Уровень</th>
+										<th>Обычный текст</th>
+										<th>Крупный текст</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>AA</td>
+										<td>4.5:1</td>
+										<td>3:1</td>
+									</tr>
+									<tr>
+										<td>AAA</td>
+										<td>7:1</td>
+										<td>4.5:1</td>
+									</tr>
+								</tbody>
+							</table>
+							<h3>Выбор цветовой палитры</h3>
+							<p>При создании цветовой схемы важно учитывать не только эстетические предпочтения, но и психологическое
+								воздействие цветов, а также их влияние на читаемость текста.</p>
+							<h4>Основные принципы</h4>
+							<p>Выбирайте цвета осознанно. Каждый цвет должен иметь свою функцию в дизайн-системе. Например, красный
+								традиционно используется для ошибок, зелёный — для успешных действий, синий — для информационных
+								сообщений.
+							</p>
+							<h2>Адаптивная типографика</h2>
+							<p>Современные веб-сайты должны корректно отображаться на устройствах с различными размерами экранов.
+								<mark>Адаптивная типографика</mark> позволяет тексту масштабироваться плавно в зависимости от ширины
+								вьюпорта.
+							</p>
+							<pre><code>/* Пример использования clamp() */ <br>.text {<br>  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);<br>}</code></pre>
+							<p>Функция <code>clamp()</code> принимает три параметра: минимальное значение, предпочтительное значение и
+								максимальное значение. Это позволяет создавать плавно масштабируемые размеры шрифтов.</p>
+							<h3>Viewport-based units</h3>
+							<p>Использование единиц измерения на основе вьюпорта (<code>vw</code>, <code>vh</code>, <code>vmin</code>,
+								<code>vmax</code>) даёт дополнительную гибкость, но требует осторожности, чтобы избежать слишком мелкого
+								или
+								крупного текста на экстремальных размерах экранов.
+							</p>
+							<hr>
+							<h2>Заключение</h2>
+							<p>Качественная типографика — это фундамент хорошего веб-дизайна. Она требует внимания к деталям,
+								понимания
+								принципов читаемости и доступности, а также технических знаний для корректной реализации.</p>
+							<p>Инвестируя время в правильную настройку типографики, вы создаёте основу для приятного и эффективного
+								взаимодействия пользователей с вашим контентом. Помните: <strong>хорошая типографика незаметна, но её
+									отсутствие
+									всегда бросается в глаза</strong>.</p>
+							<figure>
+								<img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22400%22%20viewBox%3D%220%200%20800%20400%22%3E%3Crect%20width%3D%22800%22%20height%3D%22400%22%20fill%3D%22%23f6f8fa%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%22220%22%20fill%3D%22%231f2328%22%20font-family%3D%22sans-serif%22%20font-size%3D%22120%22%20font-weight%3D%22700%22%3EAa%3C/text%3E%3Cpath%20d%3D%22M290%20150h380M290%20190h310M290%20230h350M290%20270h220%22%20stroke%3D%22%23c8d1da%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" alt="Пример типографики" width="800" height="400">
+								<figcaption>Визуальная иерархия создаётся через размер, вес и цвет шрифта</figcaption>
+							</figure>
+							<h3>Дополнительные ресурсы</h3>
+							<p>Для углублённого изучения темы рекомендуем следующие ресурсы:</p>
+							<ul>
+								<li><a href="#">Practical Typography by Matthew Butterick</a> — исчерпывающее руководство по типографике
+								</li>
+								<li><a href="#">Web Typography by Richard Rutter</a> — специализированная книга о типографике в вебе
+								</li>
+								<li><a href="#">Type Scale</a> — инструмент для создания типографических систем</li>
+								<li><a href="#">WCAG Guidelines</a> — официальная документация по доступности</li>
+							</ul>
+							</article>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+      </div>
+    </section>
+    <section class="guide-section" id="icons" aria-labelledby="icons-title">
+      <h2 id="icons-title">Иконки</h2>
+      <p class="guide-lead">Для подключения добавьте к адресу спрайта идентификатор под иконкой.</p>
+      <ul class="icons-list">
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-add-filled"></use></svg><span>icon-add-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-add-regular"></use></svg><span>icon-add-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-down-filled"></use></svg><span>icon-arrow-down-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-down-regular"></use></svg><span>icon-arrow-down-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-download-filled"></use></svg><span>icon-arrow-download-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-download-regular"></use></svg><span>icon-arrow-download-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-left-filled"></use></svg><span>icon-arrow-left-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-left-regular"></use></svg><span>icon-arrow-left-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-right-filled"></use></svg><span>icon-arrow-right-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-right-regular"></use></svg><span>icon-arrow-right-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-up-filled"></use></svg><span>icon-arrow-up-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-up-regular"></use></svg><span>icon-arrow-up-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-upload-filled"></use></svg><span>icon-arrow-upload-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-arrow-upload-regular"></use></svg><span>icon-arrow-upload-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-auto-fit-width-regular"></use></svg><span>icon-auto-fit-width-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-box-regular"></use></svg><span>icon-box-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-calendar-filled"></use></svg><span>icon-calendar-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-calendar-regular"></use></svg><span>icon-calendar-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-call-filled"></use></svg><span>icon-call-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-call-regular"></use></svg><span>icon-call-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-camera-regular"></use></svg><span>icon-camera-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-cart-regular"></use></svg><span>icon-cart-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-checkmark-circle-filled"></use></svg><span>icon-checkmark-circle-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-checkmark-circle-regular"></use></svg><span>icon-checkmark-circle-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-checkmark-filled"></use></svg><span>icon-checkmark-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-checkmark-regular"></use></svg><span>icon-checkmark-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-chevron-down-filled"></use></svg><span>icon-chevron-down-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-chevron-down-regular"></use></svg><span>icon-chevron-down-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-chevron-left-filled"></use></svg><span>icon-chevron-left-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-chevron-left-regular"></use></svg><span>icon-chevron-left-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-chevron-right-filled"></use></svg><span>icon-chevron-right-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-chevron-right-regular"></use></svg><span>icon-chevron-right-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-chevron-up-filled"></use></svg><span>icon-chevron-up-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-chevron-up-regular"></use></svg><span>icon-chevron-up-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-clock-filled"></use></svg><span>icon-clock-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-clock-regular"></use></svg><span>icon-clock-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-copy-filled"></use></svg><span>icon-copy-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-copy-regular"></use></svg><span>icon-copy-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-delete-filled"></use></svg><span>icon-delete-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-delete-regular"></use></svg><span>icon-delete-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-dismiss-circle-filled"></use></svg><span>icon-dismiss-circle-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-dismiss-circle-regular"></use></svg><span>icon-dismiss-circle-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-dismiss-filled"></use></svg><span>icon-dismiss-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-dismiss-regular"></use></svg><span>icon-dismiss-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-document-arrow-down-filled"></use></svg><span>icon-document-arrow-down-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-document-arrow-down-regular"></use></svg><span>icon-document-arrow-down-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-document-arrow-up-filled"></use></svg><span>icon-document-arrow-up-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-document-arrow-up-regular"></use></svg><span>icon-document-arrow-up-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-document-filled"></use></svg><span>icon-document-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-document-regular"></use></svg><span>icon-document-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-edit-filled"></use></svg><span>icon-edit-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-edit-regular"></use></svg><span>icon-edit-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-engine-regular"></use></svg><span>icon-engine-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-error-circle-filled"></use></svg><span>icon-error-circle-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-error-circle-regular"></use></svg><span>icon-error-circle-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-eye-filled"></use></svg><span>icon-eye-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-eye-off-filled"></use></svg><span>icon-eye-off-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-eye-off-regular"></use></svg><span>icon-eye-off-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-eye-regular"></use></svg><span>icon-eye-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-facebook"></use></svg><span>icon-facebook</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-filter-dismiss-filled"></use></svg><span>icon-filter-dismiss-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-filter-dismiss-regular"></use></svg><span>icon-filter-dismiss-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-filter-filled"></use></svg><span>icon-filter-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-filter-regular"></use></svg><span>icon-filter-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-globe-filled"></use></svg><span>icon-globe-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-globe-regular"></use></svg><span>icon-globe-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-heart-filled"></use></svg><span>icon-heart-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-heart-regular"></use></svg><span>icon-heart-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-home-filled"></use></svg><span>icon-home-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-home-regular"></use></svg><span>icon-home-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-info-filled"></use></svg><span>icon-info-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-info-regular"></use></svg><span>icon-info-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-instagram"></use></svg><span>icon-instagram</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-leaf-one-regular"></use></svg><span>icon-leaf-one-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-location-regular"></use></svg><span>icon-location-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-mail-regular"></use></svg><span>icon-mail-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-more-horizontal-filled"></use></svg><span>icon-more-horizontal-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-more-horizontal-regular"></use></svg><span>icon-more-horizontal-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-more-vertical-filled"></use></svg><span>icon-more-vertical-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-more-vertical-regular"></use></svg><span>icon-more-vertical-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-navigation-filled"></use></svg><span>icon-navigation-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-navigation-regular"></use></svg><span>icon-navigation-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-open-filled"></use></svg><span>icon-open-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-open-regular"></use></svg><span>icon-open-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-people-community-regular"></use></svg><span>icon-people-community-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-person-filled"></use></svg><span>icon-person-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-person-regular"></use></svg><span>icon-person-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-question-circle-filled"></use></svg><span>icon-question-circle-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-question-circle-regular"></use></svg><span>icon-question-circle-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-question-filled"></use></svg><span>icon-question-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-question-regular"></use></svg><span>icon-question-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-search-filled"></use></svg><span>icon-search-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-search-regular"></use></svg><span>icon-search-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-share-filled"></use></svg><span>icon-share-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-share-regular"></use></svg><span>icon-share-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-shield-checkmark-regular"></use></svg><span>icon-shield-checkmark-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-star-filled"></use></svg><span>icon-star-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-star-regular"></use></svg><span>icon-star-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-subtract-filled"></use></svg><span>icon-subtract-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-subtract-regular"></use></svg><span>icon-subtract-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-vehicle-truck-cube-regular"></use></svg><span>icon-vehicle-truck-cube-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-video-clip-regular"></use></svg><span>icon-video-clip-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-warning-filled"></use></svg><span>icon-warning-filled</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-warning-regular"></use></svg><span>icon-warning-regular</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-tiktok"></use></svg><span>icon-tiktok</span></li>
+        <li><svg class="icon icon--lg" aria-hidden="true"><use href="assets/images/sprite.svg#icon-youtube"></use></svg><span>icon-youtube</span></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

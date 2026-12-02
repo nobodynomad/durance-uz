@@ -1,0 +1,25 @@
+@use "sass:map";
+@use "tokens/theme-default" as theme;
+
+// The default theme retains the full Sass palette. A custom site only needs
+// to set its public variables in theme.css, after the component stylesheet.
+:root[data-theme="custom"] {
+    --morph-accent: #{theme.$accent};
+    --morph-ink: #{map.get(theme.$theme-default-colors, "foreground", "link", 1, "rest")};
+    --morph-on-accent: #{theme.$on-accent};
+    --clr-background-accent-1-rest: var(--morph-accent);
+    --clr-background-accent-1-hover: color-mix(in oklab, var(--morph-accent) 82%, var(--morph-contrast, black));
+    --clr-background-accent-2-rest: color-mix(in oklab, var(--morph-accent) 6%, white);
+    --clr-background-accent-2-hover: color-mix(in oklab, var(--morph-accent) 13%, white);
+    --clr-foreground-accent: var(--morph-ink);
+    --clr-foreground-link-1-rest: var(--morph-ink);
+    --clr-foreground-link-1-hover: color-mix(in oklab, var(--morph-ink) 82%, black);
+    --clr-foreground-link-2-hover: var(--clr-foreground-link-1-hover);
+    --clr-foreground-on-emphasis: var(--morph-on-accent);
+    --clr-foreground-link-on-emphasis-rest: var(--morph-on-accent);
+    --clr-foreground-link-on-emphasis-hover: var(--morph-on-accent);
+    --clr-border-accent-1: var(--morph-ink);
+    --clr-border-accent-2: color-mix(in oklab, var(--morph-accent) 48%, white);
+    --clr-focus-outline-color: var(--morph-ink);
+    font-size: var(--morph-root-size, 100%);
+}
