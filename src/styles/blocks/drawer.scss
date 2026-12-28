@@ -22,10 +22,26 @@ Table of Contents
 	pointer-events: none;
 
 	// Open state
-	&[data-drawer-state="open"] {
+	&:is([data-drawer-state="open"], [open]) {
 		pointer-events: auto;
 	}
 }
+
+dialog.drawer {
+	inline-size: 100%;
+	block-size: 100%;
+	max-inline-size: none;
+	max-block-size: none;
+	margin: 0;
+	overflow: hidden;
+	color: inherit;
+	background: transparent;
+	border: 0;
+
+	&::backdrop { background: transparent; }
+}
+
+html:has(dialog.drawer[open]) { overflow: hidden; }
 
 /* 1.2 MODAL BACKDROP
 /––––––––––––––––––––––––------------ */
@@ -39,7 +55,7 @@ Table of Contents
 	@include transition(opacity, 200, "prod-standard");
 
 	// Open state
-	.drawer[data-drawer-state="open"] & {
+	.drawer:is([data-drawer-state="open"], [open]) & {
 		opacity: 1;
 	}
 }
@@ -57,18 +73,34 @@ Table of Contents
 	overflow-y: auto;
 	background-color: get-token("color", "background", "neutral", 1, "rest");
 	box-shadow: get-token("shadow", "xl");
-	transform: translateX(-100%);
+	transform: translateX(var(--drawer-closed-offset, -100%));
 
 	@include transition(transform, 300, "prod-standard");
 
 	// Open state
-	.drawer[data-drawer-state="open"] & {
+	.drawer:is([data-drawer-state="open"], [open]) & {
 		transform: translateX(0);
 	}
 
 	@include breakpoint("sm") {
 		max-inline-size: get-token("max-width", "xs");
 	}
+}
+
+.drawer--end .drawer__wrapper {
+	--drawer-closed-offset: 100%;
+	inset-inline: auto 0;
+
+	&:dir(rtl) { --drawer-closed-offset: -100%; }
+}
+
+@starting-style {
+	dialog.drawer[open] .drawer__backdrop { opacity: 0; }
+	dialog.drawer[open] .drawer__wrapper { transform: translateX(var(--drawer-closed-offset, -100%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	dialog.drawer :is(.drawer__wrapper, .drawer__backdrop) { transition: none; }
 }
 
 /* 1.4 MODAL CLOSE

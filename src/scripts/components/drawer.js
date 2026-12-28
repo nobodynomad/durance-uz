@@ -7,6 +7,12 @@
  * @since 0.0.1
  */
 
+export function showDialogDrawer(drawer, triggerElement = document.activeElement) {
+	if (drawer.open) return;
+	drawer.showModal();
+	dispatchEvent(drawer, 'drawer:show', { drawerId: drawer.id, triggerElement });
+}
+
 /**
  * Initialize all drawers
  */
@@ -20,6 +26,11 @@ export function initDrawers() {
 
 		if (!id) {
 			console.warn('⚠️ Drawer missing ID attribute:', drawer);
+			return;
+		}
+
+		if (drawer instanceof HTMLDialogElement) {
+			drawer.addEventListener('close', () => dispatchEvent(drawer, 'drawer:hide', { drawerId: id }));
 			return;
 		}
 
@@ -42,6 +53,11 @@ export function initDrawers() {
 		const drawer = document.getElementById(drawerId);
 		if (!drawer) {
 			console.warn(`⚠️ Drawer not found: ${drawerId}`);
+			return;
+		}
+
+		if (drawer instanceof HTMLDialogElement) {
+			showDialogDrawer(drawer, triggerElement);
 			return;
 		}
 
@@ -77,6 +93,11 @@ export function initDrawers() {
 		const drawer = document.getElementById(drawerId);
 		if (!drawer) {
 			console.warn(`⚠️ Drawer not found: ${drawerId}`);
+			return;
+		}
+
+		if (drawer instanceof HTMLDialogElement) {
+			drawer.close();
 			return;
 		}
 
@@ -118,7 +139,7 @@ export function initDrawers() {
 		const drawer = document.getElementById(drawerId);
 		if (!drawer) return;
 
-		const isOpen = drawer.getAttribute('data-drawer-state') === 'open';
+		const isOpen = drawer instanceof HTMLDialogElement ? drawer.open : drawer.getAttribute('data-drawer-state') === 'open';
 		isOpen ? hide(drawerId) : show(drawerId, triggerElement);
 	};
 

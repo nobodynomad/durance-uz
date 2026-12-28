@@ -18,7 +18,7 @@ export const edition = {
   ru: {
     account: 'Личный кабинет', findCandles: 'Поиск по свечам', resetBudget: 'Сбросить', ribbon: 'Сезон ароматных подарков', ribbonLink: 'Праздничная коллекция',
     cart: 'Корзина', bagEmpty: 'Ваша корзина пока пуста',
-    basketAdd: 'В корзину', minus: 'Уменьшить количество', plus: 'Увеличить количество',
+    basketAdd: 'В корзину', basketOpen: 'Перейти в корзину', basketAdded: 'Товар добавлен в корзину', minus: 'Уменьшить количество', plus: 'Увеличить количество',
     remove: 'Удалить', browse: 'Посмотреть свечи', cartTotal: 'Итого',
     localBasket: 'Товары хранятся в корзине на этом устройстве.',
     hero: ['Рождество с Durance', 'Дом в ожидании праздника', 'Хвоя, пряности и огонь свечи. Выберите аромат для праздничного стола или подарок, который будут открывать весь декабрь', 'Смотреть коллекцию', 'Адвент-календарь'],
@@ -52,7 +52,6 @@ export const edition = {
     ],
     servicesLabel: 'Сервисы для покупателей',
     services: [['Доставка и оплата', 'Способы получения и оплаты заказа'], ['Возврат и обмен', 'Условия возврата покупки'], ['Durance Rewards', 'Программа лояльности']],
-    news: ['Новинки и предложения Durance', 'Подписаться', 'Письма от Durance', 'Новости коллекций, идеи подарков и новые ароматы', 'Электронная почта', 'Согласен получать письма Durance. От рассылки можно отписаться в любое время.', 'Подключение рассылки для Узбекистана готовится.', 'Политика конфиденциальности'],
     socials: 'Durance в социальных сетях', about: 'Ароматы из Прованса для дома, тела и белья. Коллекции французского дома Durance в Узбекистане',
     footGroups: [
       ['Информация', ['Способы оплаты', 'Возврат и возмещение', 'О Durance', 'Доставка', 'Конфиденциальность', 'Правила магазина', 'Программа лояльности', 'Условия акций']],
@@ -66,7 +65,7 @@ export const edition = {
   uz: {
     account: 'Shaxsiy kabinet', findCandles: 'Shamlarni qidirish', resetBudget: 'Tozalash', ribbon: 'Xushbo‘y sovg‘alar mavsumi', ribbonLink: 'Bayram to‘plami',
     cart: 'Savat', bagEmpty: 'Savatingiz hozircha bo‘sh',
-    basketAdd: 'Savatga qo‘shish', minus: 'Miqdorini kamaytirish', plus: 'Miqdorini oshirish',
+    basketAdd: 'Savatga qo‘shish', basketOpen: 'Savatga o‘tish', basketAdded: 'Mahsulot savatga qo‘shildi', minus: 'Miqdorini kamaytirish', plus: 'Miqdorini oshirish',
     remove: 'Olib tashlash', browse: 'Shamlarni ko‘rish', cartTotal: 'Jami',
     localBasket: 'Savatdagi mahsulotlar shu qurilmada saqlanadi.',
     hero: ['Durance bilan Rojdestvo', 'Uyda bayram nafasi', 'Qarag‘ay, ziravorlar va sham yog‘dusi. Bayram dasturxoni uchun ifor yoki butun dekabr davomida ochiladigan sovg‘a tanlang', 'To‘plamni ko‘rish', 'Advent taqvimi'],
@@ -100,7 +99,6 @@ export const edition = {
     ],
     servicesLabel: 'Xaridorlar uchun xizmatlar',
     services: [['Yetkazib berish va to‘lov', 'Buyurtmani olish va to‘lash usullari'], ['Qaytarish va almashtirish', 'Xaridni qaytarish shartlari'], ['Durance Rewards', 'Sodiqlik dasturi']],
-    news: ['Durance yangiliklari va takliflari', 'Obuna bo‘lish', 'Durance xatlari', 'Yangi to‘plamlar, sovg‘a g‘oyalari va iforlar haqida', 'Elektron pochta', 'Durance xatlarini olishga roziman. Istalgan vaqtda obunani bekor qilish mumkin.', 'O‘zbekiston uchun xabarnoma xizmati tayyorlanmoqda.', 'Maxfiylik siyosati'],
     socials: 'Durance ijtimoiy tarmoqlarda', about: 'Provansdan uy, tana va matolar uchun iforlar. Fransuz brendi Durance to‘plamlari O‘zbekistonda',
     footGroups: [
       ['Ma’lumot', ['To‘lov usullari', 'Qaytarish va to‘lovni qoplash', 'Durance haqida', 'Yetkazib berish', 'Maxfiylik', 'Do‘kon qoidalari', 'Sodiqlik dasturi', 'Aksiya shartlari']],

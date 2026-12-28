@@ -12,8 +12,9 @@ import { createPopper } from '@popperjs/core';
 /**
  * Initialize all tooltips
  */
-export function initTooltips() {
-	const triggers = document.querySelectorAll('[data-tooltip-target]');
+export function initTooltips(root = document) {
+	const triggers = root.querySelectorAll('[data-tooltip-target]');
+	const cleanup = [];
 
 	triggers.forEach((trigger) => {
 		if (trigger.disabled || trigger.hasAttribute('disabled')) {
@@ -74,13 +75,24 @@ export function initTooltips() {
 		};
 
 		// Bind events
-		trigger.addEventListener('mouseenter', show);
-		trigger.addEventListener('focus', show);
-		trigger.addEventListener('mouseleave', hide);
-		trigger.addEventListener('blur', hide);
+		const listeners = new AbortController();
+		const options = { signal: listeners.signal };
+		trigger.addEventListener('mouseenter', show, options);
+		trigger.addEventListener('focus', show, options);
+		trigger.addEventListener('mouseleave', hide, options);
+		trigger.addEventListener('blur', hide, options);
+		trigger.addEventListener('keydown', event => {
+			if (event.key === 'Escape') hide();
+		}, options);
+		cleanup.push(() => {
+			listeners.abort();
+			popperInstance.destroy();
+			hide();
+		});
 	});
 
-	console.log(`✅ Initialized ${triggers.length} tooltip(s)`);
+	if (root === document) console.log(`✅ Initialized ${triggers.length} tooltip(s)`);
+	return () => cleanup.forEach(dispose => dispose());
 }
 
 /**

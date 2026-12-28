@@ -15,22 +15,23 @@
   <header class="guide-header"><div class="guide-wrap">
     <a class="text-heading" href="index.html">Morph UI Kit</a>
     <nav class="cluster text-label" aria-label="Разделы">
-      <a href="palette.html">Палитра</a><a href="#components">Компоненты</a><a href="#icons">Иконки</a><a href="starter.html">Пример страницы</a><a href="durance/">Витрина Durance</a>
+      <a href="palette.html">Палитра</a><a href="typography.html">Типографика</a><a href="#components">Компоненты</a><a href="#icons">Иконки</a><a href="starter.html">Пример страницы</a><a href="durance/">Витрина Durance</a>
     </nav>
   </div></header>
   <main class="guide-wrap">
     <section class="guide-section" id="theme" aria-labelledby="theme-title">
       <h1 id="theme-title">Тема проекта</h1>
-      <p class="guide-lead">Настройте палитру и шрифты для страниц своего сайта.</p>
+      <p class="guide-lead">Настройте цвета, шрифты и размеры текста для страниц своего сайта.</p>
       <form class="theme-form" id="theme-form">
         <div class="palette-entry">
           <div class="palette-sample" aria-hidden="true"><i></i><i></i><i></i></div>
           <a class="link" href="palette.html">Открыть палитру</a>
+          <a class="link" href="typography.html">Открыть типографику</a>
         </div>
         <fieldset><legend class="text-heading">Типографика</legend>
-          <label><span>Заголовки</span><select name="font-heading"></select></label>
-          <label><span>Основной текст</span><select name="font-body"></select></label>
-          <label><span>Масштаб</span><select name="root-size"></select></label>
+          <div class="theme-select"><label for="font-heading">Заголовки</label><span class="select"><select class="select__input" id="font-heading" name="font-heading"></select></span></div>
+          <div class="theme-select"><label for="font-body">Основной текст</label><span class="select"><select class="select__input" id="font-body" name="font-body"></select></span></div>
+          <div class="theme-select"><label for="root-size">Масштаб</label><span class="select"><select class="select__input" id="root-size" name="root-size"></select></span></div>
         </fieldset>
         <div class="theme-actions">
           <button class="btn btn--primary" type="submit">Сохранить шрифты</button>
@@ -42,7 +43,7 @@
     <section class="guide-section" id="components" aria-labelledby="components-title">
       <h2 id="components-title">Компоненты</h2>
       <nav class="component-nav text-label" aria-label="Примеры компонентов">
-        <a href="#button-section">Кнопки</a><a href="#input-section">Поля</a><a href="#form-control-section">Формы</a><a href="#tabs-section">Вкладки</a><a href="#accordion-section">Аккордеоны</a><a href="#dropdown-section">Меню</a><a href="#modal-section">Модальные окна</a><a href="#drawer-section">Боковые панели</a><a href="#tag-section">Метки</a><a href="#link-section">Ссылки</a><a href="#table-section">Таблицы</a><a href="#prose-section">Статья</a>
+        <a href="#button-section">Кнопки</a><a href="#input-section">Поля</a><a href="#form-control-section">Формы</a><a href="#tabs-section">Вкладки</a><a href="#site-navigation-section">Навигация сайта</a><a href="#accordion-section">Аккордеоны</a><a href="#dropdown-section">Меню</a><a href="#modal-section">Модальные окна</a><a href="#drawer-section">Боковые панели</a><a href="#tag-section">Метки</a><a href="#link-section">Ссылки</a><a href="#table-section">Таблицы</a><a href="#prose-section">Статья</a>
       </nav>
       <div class="guide-examples">
 <!-- Accordion -->
@@ -716,6 +717,67 @@
 			</div>
 		</div>
 
+	</div>
+</section>
+
+<hr>
+
+<!-- Site navigation -->
+<section class="wrapper region" aria-labelledby="site-navigation-section">
+	<div class="stack" style="--stack-space: 2rem;">
+		<h2 id="site-navigation-section">Навигация сайта</h2>
+		<p style="max-inline-size: 55ch;">Верхнее меню с прямыми ссылками и раскрывающимися разделами. На узком экране открывается кнопкой «Меню».</p>
+		<div class="guide-site-nav">
+			<button class="btn btn--ghost site-nav__toggle" type="button" aria-controls="guide-site-nav" aria-expanded="false">
+				<svg class="btn__icon icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-navigation-regular"></use></svg>
+				<span class="btn__label">Меню</span>
+			</button>
+			<nav class="site-nav" id="guide-site-nav" aria-label="Пример навигации сайта">
+				<ul class="site-nav__items" role="list">
+					<li class="site-nav__item"><a class="site-nav__label link link--subtle" href="index.html" aria-current="page">Главная</a></li>
+					<li class="site-nav__item site-nav__item--split">
+						<a class="site-nav__label link link--subtle" href="durance/candles.html" aria-controls="guide-nav-catalog" aria-expanded="false">Каталог свечей</a>
+						<details class="site-nav__branch" name="guide-nav-branches">
+							<summary class="site-nav__subtoggle link link--subtle" aria-label="Разделы каталога свечей" aria-controls="guide-nav-catalog">
+								<svg class="icon icon--sm" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/images/sprite.svg#icon-add-regular"></use></svg>
+							</summary>
+							<div class="site-nav__panel" id="guide-nav-catalog">
+								<div class="site-nav__panel-body">
+									<div class="stack" style="--stack-space: .5rem;">
+										<h3 class="text-label">Коллекции</h3>
+										<ul class="site-nav__group" role="list">
+											<li><a class="link link--subtle" href="durance/candles.html?type=classic">Классические</a></li>
+											<li><a class="link link--subtle" href="durance/candles.html?type=natural">Натуральные</a></li>
+										</ul>
+									</div>
+									<div class="stack" style="--stack-space: .5rem;">
+										<h3 class="text-label">Ароматы</h3>
+										<ul class="site-nav__group" role="list">
+											<li><a class="link link--subtle" href="durance/candles.html?family=floral">Цветочные</a></li>
+											<li><a class="link link--subtle" href="durance/candles.html?family=spicy">Древесные и пряные</a></li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</details>
+					</li>
+					<li class="site-nav__item">
+						<details class="site-nav__branch" name="guide-nav-branches">
+							<summary class="site-nav__label link link--subtle" aria-controls="guide-nav-gifts">Подарки</summary>
+							<div class="site-nav__panel" id="guide-nav-gifts">
+								<div class="site-nav__panel-body">
+									<ul class="site-nav__group" role="list">
+										<li><a class="link link--subtle" href="durance/index.html#gift-guide">Подарки с ароматом</a></li>
+										<li><a class="link link--subtle" href="durance/index.html#advent">Адвент-календарь</a></li>
+									</ul>
+								</div>
+							</div>
+						</details>
+					</li>
+					<li class="site-nav__item"><a class="site-nav__label link link--subtle" href="durance/index.html#journal">Журнал</a></li>
+				</ul>
+			</nav>
+		</div>
 	</div>
 </section>
 

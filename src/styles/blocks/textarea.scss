@@ -17,6 +17,12 @@
 	border: get-token("border-width", "default") solid get-token("color", "border", "neutral", 1);
 	border-radius: get-token("border-radius", "none");
 
+	@media (hover: hover) {
+		&:hover:enabled:not([data-validation-status], [aria-invalid="true"]) {
+			border-color: get-token("color", "border", "control-hover");
+		}
+	}
+
 	// Focus state
 	&:focus-visible {
 		@include focus-visible;

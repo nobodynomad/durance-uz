@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru" data-theme="custom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Типографика — Morph UI Kit</title>
+  <link rel="stylesheet" href="assets/styles/main.css">
+  <link rel="stylesheet" href="theme.css" id="project-theme">
+  <link rel="stylesheet" href="guide.css">
+  <script src="assets/scripts/main.js" defer></script>
+  <script src="studio.js" defer></script>
+  <script src="typography.js" defer></script>
+</head>
+<body>
+  <header class="guide-header"><div class="guide-wrap">
+    <a class="text-heading" href="index.html">Morph UI Kit</a>
+    <nav class="cluster text-label" aria-label="Разделы">
+      <a href="index.html">Дизайн-система</a><a href="palette.html">Палитра</a><a href="#sizes">Размеры</a><a href="#styles">Стили текста</a>
+    </nav>
+  </div></header>
+  <main class="guide-wrap">
+    <section class="guide-section" id="sizes" aria-labelledby="typography-title">
+      <h1 id="typography-title">Типографика</h1>
+      <p class="guide-lead">Выберите ступень, чтобы поменять размер во всех стилях, где она используется. Размеры указаны для базовых 16 px.</p>
+      <h2 class="text-heading" id="type-size-heading">Ступени размеров</h2>
+      <p class="type-message" id="type-step-status" role="status"></p>
+      <ul class="palette-scale type-steps" id="type-steps" aria-labelledby="type-size-heading"></ul>
+    </section>
+    <section class="guide-section" id="styles" aria-labelledby="type-styles-heading">
+      <h2 id="type-styles-heading">Стили текста</h2>
+      <p class="guide-lead">Назначьте ступень для компьютера, планшета и телефона. Здесь же можно менять высоту строки, насыщенность и межбуквенный интервал.</p>
+      <div class="type-toolbar">
+        <div class="theme-select">
+          <label class="text-label" for="type-viewport">Экран для предпросмотра</label>
+          <span class="select"><select class="select__input" id="type-viewport">
+            <option value="desktop">Компьютер</option>
+            <option value="tablet">Планшет</option>
+            <option value="mobile">Телефон</option>
+          </select></span>
+        </div>
+        <a class="link text-label" href="index.html#theme">Шрифты и общий масштаб</a>
+      </div>
+      <p id="type-status" role="status"></p>
+      <ul class="type-list" id="type-list" aria-label="Стили текста"></ul>
+    </section>
+  </main>
+  <template id="type-step">
+    <li>
+      <button class="palette-shade" type="button" aria-haspopup="dialog" disabled>
+        <span class="shade-chip type-step-example" aria-hidden="true">Аа</span>
+        <span data-step-name></span><code data-step-size></code>
+      </button>
+    </li>
+  </template>
+  <template id="type-row">
+    <li class="type-row">
+      <div class="type-meta"><h3 class="text-label" data-type-name></h3><code data-type-class></code></div>
+      <div class="type-example" data-type-example><p data-type-sample></p></div>
+      <span class="text-label text-numeric" data-type-size></span>
+      <button class="btn btn--secondary" type="button" aria-haspopup="dialog" disabled>Изменить</button>
+    </li>
+  </template>
+  <dialog class="shade-dialog" id="type-step-dialog" aria-labelledby="type-step-title">
+    <form id="type-step-form">
+      <h2 class="text-heading" id="type-step-title"></h2>
+      <div class="type-meta"><code id="type-step-token"></code></div>
+      <p class="type-dialog-example type-step-example" id="type-step-preview" aria-hidden="true">Аа</p>
+      <label class="text-label" for="type-step-size">Размер, px</label>
+      <span class="input-text"><input class="input-text__input text-numeric" id="type-step-size" type="number" inputmode="decimal" min="1" max="256" step="any" required></span>
+      <p class="type-message" role="status"></p>
+      <div class="theme-actions">
+        <button class="btn btn--primary" type="submit">Сохранить</button>
+        <button class="btn" type="button" data-cancel>Отмена</button>
+      </div>
+      <button class="link text-label" type="button" data-reset hidden>Вернуть исходный размер</button>
+    </form>
+  </dialog>
+  <dialog class="shade-dialog type-dialog" id="type-dialog" aria-labelledby="type-title">
+    <form id="type-form">
+      <h2 class="text-heading" id="type-title"></h2>
+      <div class="type-example type-dialog-example" id="type-example" data-type-viewport="desktop">
+        <div class="type-meta"><p class="text-caption" id="type-example-viewport"></p><code id="type-example-token"></code></div>
+        <p id="type-example-text"></p>
+      </div>
+      <div id="type-fields"></div>
+      <p class="type-message" role="status"></p>
+      <div class="theme-actions">
+        <button class="btn btn--primary" type="submit">Сохранить</button>
+        <button class="btn" type="button" data-cancel>Отмена</button>
+      </div>
+      <button class="link text-label" type="button" data-reset hidden>Вернуть исходные значения</button>
+    </form>
+  </dialog>
+  <script id="typography-data" type="application/json">{"--type-size-1":"0.8125rem","--type-size-2":"0.875rem","--type-size-3":"1rem","--type-size-4":"1.25rem","--type-size-5":"1.5rem","--type-size-6":"1.75rem","--type-size-7":"2rem","--type-size-8":"2.5rem","--type-size-9":"3rem","--type-display-size-desktop":"var(--type-size-9)","--type-display-leading-desktop":"1.15","--type-display-size-tablet":"var(--type-size-8)","--type-display-leading-tablet":"1.15","--type-display-size-mobile":"var(--type-size-6)","--type-display-leading-mobile":"1.4","--type-display-weight":"500","--type-display-tracking":"-0.02em","--type-title-size-desktop":"var(--type-size-8)","--type-title-leading-desktop":"1.2","--type-title-size-tablet":"var(--type-size-7)","--type-title-leading-tablet":"1.2","--type-title-size-mobile":"var(--type-size-5)","--type-title-leading-mobile":"1.2","--type-title-weight":"500","--type-title-tracking":"-0.02em","--type-heading-size-desktop":"var(--type-size-5)","--type-heading-leading-desktop":"1.4","--type-heading-size-tablet":"var(--type-size-5)","--type-heading-leading-tablet":"1.4","--type-heading-size-mobile":"var(--type-size-4)","--type-heading-leading-mobile":"1.4","--type-heading-weight":"400","--type-heading-tracking":"-0.01em","--type-metric-size-desktop":"var(--type-size-5)","--type-metric-leading-desktop":"1.3","--type-metric-size-tablet":"var(--type-size-5)","--type-metric-leading-tablet":"1.3","--type-metric-size-mobile":"var(--type-size-4)","--type-metric-leading-mobile":"1.3","--type-metric-weight":"400","--type-metric-tracking":"-0.01em","--type-body-size-desktop":"var(--type-size-3)","--type-body-leading-desktop":"1.6","--type-body-size-tablet":"var(--type-size-3)","--type-body-leading-tablet":"1.6","--type-body-size-mobile":"var(--type-size-3)","--type-body-leading-mobile":"1.6","--type-body-weight":"300","--type-body-tracking":"0em","--type-body-small-size-desktop":"var(--type-size-2)","--type-body-small-leading-desktop":"1.6","--type-body-small-size-tablet":"var(--type-size-2)","--type-body-small-leading-tablet":"1.6","--type-body-small-size-mobile":"var(--type-size-2)","--type-body-small-leading-mobile":"1.6","--type-body-small-weight":"300","--type-body-small-tracking":"0em","--type-label-size-desktop":"var(--type-size-2)","--type-label-leading-desktop":"1.5","--type-label-size-tablet":"var(--type-size-2)","--type-label-leading-tablet":"1.5","--type-label-size-mobile":"var(--type-size-2)","--type-label-leading-mobile":"1.5","--type-label-weight":"400","--type-label-tracking":"0em","--type-caption-size-desktop":"var(--type-size-1)","--type-caption-leading-desktop":"1.5","--type-caption-size-tablet":"var(--type-size-1)","--type-caption-leading-tablet":"1.5","--type-caption-size-mobile":"var(--type-size-1)","--type-caption-leading-mobile":"1.5","--type-caption-weight":"400","--type-caption-tracking":"0em","--type-control-size-desktop":"var(--type-size-3)","--type-control-leading-desktop":"1.5","--type-control-size-tablet":"var(--type-size-3)","--type-control-leading-tablet":"1.5","--type-control-size-mobile":"var(--type-size-3)","--type-control-leading-mobile":"1.5","--type-control-weight":"300","--type-control-tracking":"0em"}</script>
+</body>
+</html>

@@ -5,3 +5,10 @@ node_modules/
 .playwright-cli/
 __pycache__/
 /Durance-Uzbekistan.html
+/Durance-demo.html
+/tz/
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*

@@ -49,9 +49,11 @@ export function addPaletteBindings(css, palette) {
     // An explicit role assignment wins, then a hand-edited shade. Otherwise
     // retain the original role, including the kit's three quick-theme aliases.
     let fallback = shade ? 'var(--morph-edit-' + shade + ',' + decl.value + ')' : decl.value;
-    // A site may load a theme.css saved before the surface roles were renamed.
+    // Keep saved theme.css assignments available after renaming a role.
     if (role.startsWith('--clr-background-accent_surface-')) {
       fallback = 'var(' + chosen.replace('accent_surface', 'brand') + ',' + fallback + ')';
+    } else if (role === '--clr-foreground-inverted-1') {
+      fallback = 'var(--morph-role-clr-foreground-inverted,' + fallback + ')';
     }
     decl.value = 'var(' + chosen + ',' + fallback + ')';
   });

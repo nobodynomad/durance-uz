@@ -15,13 +15,16 @@
 }
 
 :root {
+    @each $step, $size in type.$type-sizes {
+        --type-size-#{$step}: #{$size};
+    }
     @each $role, $style in type.$type-styles {
         @each $viewport in desktop, tablet, mobile {
-            $size: map.get($style, "#{$viewport}-size");
+            $step: map.get($style, "#{$viewport}-size") or map.get($style, "size");
             $leading: map.get($style, "#{$viewport}-leading");
-            @if $size == null { $size: map.get($style, "size"); }
+            @if not map.has-key(type.$type-sizes, $step) { @error "Unknown size step for #{$role}: #{$step}"; }
             @if $leading == null { $leading: map.get($style, "leading"); }
-            --type-#{$role}-size-#{$viewport}: #{$size};
+            --type-#{$role}-size-#{$viewport}: var(--type-size-#{$step});
             --type-#{$role}-leading-#{$viewport}: #{$leading};
         }
         --type-#{$role}-weight: #{map.get($style, "weight")};

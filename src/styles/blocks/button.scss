@@ -148,7 +148,8 @@ Table of Contents
 
 	// Hover state
 	&:hover:not(:disabled) {
-		--btn-bg-color: #{get-token("color", "background", "neutral", 1, "hover")};
+		--btn-fg-color: #{get-token("color", "foreground", "link", 2, "hover")};
+		--btn-bg-color: transparent;
 	}
 }
 

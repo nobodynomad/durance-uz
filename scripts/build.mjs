@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import postcss from 'postcss';
 import * as sass from 'sass';
 import SVGSpriter from 'svg-sprite';
 import { addPaletteBindings, paletteFunctions } from './build-palette.mjs';
@@ -35,6 +36,14 @@ async function buildIcons() {
   await cp(path.join(folder, 'LICENSE'), path.join(assets, 'images/LICENSE'));
 }
 
+async function writeManifest(name, data) {
+  const file = path.join(root, name + '.html');
+  const page = await readFile(file, 'utf8');
+  const slot = new RegExp(`(<script id="${name}-data" type="application/json">)[\\s\\S]*?(</script>)`);
+  if (!slot.test(page)) throw new Error('Manifest slot is missing in ' + name + '.html');
+  await writeFile(file, page.replace(slot, (_, start, end) => start + JSON.stringify(data) + end));
+}
+
 await Promise.all(['styles', 'scripts', 'fonts', 'images'].map(dir =>
   mkdir(path.join(assets, dir), { recursive: true })));
 const palette = {scales: {}, roles: {}};
@@ -46,14 +55,15 @@ const { css } = sass.compileString(`
 `, {
   loadPaths: [path.join(source, 'styles')], style: 'compressed', functions: paletteFunctions(palette)
 });
-const palettePage = path.join(root, 'palette.html');
-const page = await readFile(palettePage, 'utf8');
-const dataBlock = /(<script id="palette-data" type="application\/json">)[\s\S]*?(<\/script>)/;
-if (!dataBlock.test(page)) throw new Error('Palette manifest slot is missing');
+const typography = {};
+postcss.parse(css).walkDecls(/^--type-(?:size-\d+|[a-z-]+-(?:(?:size|leading)-(?:desktop|tablet|mobile)|weight|tracking))$/, ({ prop, value }) => {
+  typography[prop] = value.trim();
+});
 await Promise.all([
   writeFile(path.join(assets, 'styles/main.css'), addPaletteBindings(css, palette) + '\n'),
   writeFile(path.join(assets, 'styles/durance.css'), sass.compile(path.join(source, 'styles/durance.scss'), { style: 'compressed' }).css + '\n'),
-  writeFile(palettePage, page.replace(dataBlock, (_, start, end) => start + JSON.stringify(palette) + end)),
+  writeManifest('palette', palette),
+  writeManifest('typography', typography),
   build({
     entryPoints: ['main', 'durance'].map(name => path.join(source, 'scripts', name + '.js')),
     outdir: path.join(assets, 'scripts'),

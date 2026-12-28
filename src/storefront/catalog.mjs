@@ -39,8 +39,8 @@ export function renderCatalog({ t, icon, breadcrumbs, card, extraOfferIds }) {
       </aside>
       <section id="catalog-results" aria-label="${t.catalogTitle}" tabindex="-1">
         <div class="catalog-toolbar"><output class="result-count text-label" aria-live="polite">${t.countLabel} · ${ids.length}</output>
-          <label class="catalog-sort"><span class="sr-only">${c.sort}</span><span class="select"><select class="select__input" name="sort">
-            ${Object.entries(c.sorts).map(([key,label]) => `<option value="${key}">${label}</option>`).join('')}</select>${icon('chevron-down','select__icon icon--sm')}</span></label>
+          <div class="catalog-sort"><label for="catalog-sort" class="sr-only">${c.sort}</label><span class="select"><select class="select__input" id="catalog-sort" name="sort">
+            ${Object.entries(c.sorts).map(([key,label]) => `<option value="${key}">${label}</option>`).join('')}</select>${icon('chevron-down','select__icon icon--sm')}</span></div>
         </div>
         <div class="grid product-grid catalog-grid">${ids.map(id => card(id, 'catalog')).join('\n')}</div>
         <template id="saved-offers">${extraOfferIds.map(id => card(id, 'offer')).join('\n')}</template>

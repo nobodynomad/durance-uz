@@ -27,6 +27,7 @@
       const saved = css.getPropertyValue('--morph-' + control.name).trim();
       if (![...control.options].some(option => option.value === saved)) control.add(new Option(saved, saved));
       control.value = saved;
+      control.dispatchEvent(new Event('morph:select-sync'));
       control.dataset.saved = saved;
     }
   }

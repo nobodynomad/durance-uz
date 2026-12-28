@@ -1,4 +1,4 @@
-// Synchronize the catalog, palette and site preview on the local editor server.
+// Synchronize theme editors and site previews on the local server.
 window.MorphStudio = (() => {
   const link = document.getElementById('project-theme');
   const local = location.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(location.hostname);

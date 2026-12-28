@@ -70,6 +70,12 @@
 		border-color: get-token("color", "border", "accent", 1);
 	}
 
+	@media (hover: hover) {
+		.checkbox:hover > .checkbox__input:enabled ~ & {
+			border-color: get-token("color", "border", "control-hover");
+		}
+	}
+
 	// Disabled
 	.checkbox__input:disabled ~ & {
 		background-color: get-token("color", "background", "disabled");

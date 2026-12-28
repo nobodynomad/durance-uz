@@ -1,118 +1,142 @@
+// Build a self-contained demo from the same pages and API as the local preview.
+const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const assert = require('node:assert/strict');
-const root = path.resolve(__dirname, '../..');
+const { gzipSync } = require('node:zlib');
 const esbuild = require('esbuild');
-const out = path.join(root, 'Durance-Uzbekistan.html');
-const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const types = {'.webp':'image/webp', '.png':'image/png', '.otf':'font/otf', '.ttf':'font/ttf'};
-function inlineFile(file) {
-  const mime = types[path.extname(file)];
-  assert(mime, file);
-  return 'data:' + mime + ';base64,' + fs.readFileSync(path.join(root, file)).toString('base64');
-}
-function jsonText(value) { return JSON.stringify(value).replaceAll('<', '\\u003c'); }
-function script(source) { return '<script>\n' + source.replace(/<\/script/gi, '<\\/script') + '\n</script>'; }
 
-const routes = new Map();
-for (const locale of ['ru', 'uz']) {
-  for (const name of ['index', 'candles', 'cotton', 'jasmine']) {
-    const file = (locale === 'ru' ? '' : 'uz/') + name + '.html';
-    routes.set(file, {locale, name, view:locale + '-' + name});
-  }
-}
-function pageLink(file, href) {
-  if (href.startsWith('#')) return href;
-  const url = new URL(href.replaceAll('&amp;', '&'), 'https://store.invalid/' + file);
-  const target = routes.get(url.pathname.slice(1));
-  assert(url.origin === 'https://store.invalid' && target, file + ' → ' + href);
-  const query = new URLSearchParams([['view', target.view], ...url.searchParams]);
-  return ('?' + query + url.hash).replaceAll('&', '&amp;');
-}
+const root = path.resolve(__dirname, '../..');
+const bytes = file => fs.readFileSync(path.join(root, file));
+const read = file => bytes(file).toString('utf8');
+const files = dir => fs.readdirSync(path.join(root, dir)).sort();
+const json = data => JSON.stringify(data).replaceAll('<', '\\u003c');
+const hash = data => createHash('sha256').update(data).digest('hex');
+const pack = data => [gzipSync(data, { level: 9 }).toString('base64'), true];
+const pyodide = 'node_modules/pyodide/';
 
-const pages = {};
-const photoNames = new Set();
-for (const [file, {locale, name, view}] of routes) {
-  const page = read('durance/' + file);
-  let html = page.match(/<body class="storefront">([\s\S]*?)<\/body>/)[1];
-  html = html.replace(/(<script id="store-data" type="application\/json">)([\s\S]*?)(<\/script>)/, (_, open, contents, close) => {
-    const data = JSON.parse(contents);
-    for (const id of Object.keys(data.cartProducts)) photoNames.add(id + '.webp');
-    for (const id of Object.keys(data.sceneAlts)) photoNames.add(id + '-scene.webp');
-    delete data.photo;
-    return open + jsonText(data) + close;
-  });
-  html = html.replace(/(?:\.\.\/)+assets\/images\/sprite\.svg#/g, '#');
-  html = html.replace(/(?:\.\.\/)+assets\/images\/durance\/([\w.-]+)/g, (_, key) => {
-    photoNames.add(key);
-    return '@@PHOTO:' + key + '@@';
-  });
-  html = html.replace(/(<a\b[^>]*?\shref=")([^"]+)(")/g, (_, start, href, end) => start + pageLink(file, href) + end);
-  html = html.replace(/<form\b([^>]*?)\saction="([^"]*)"([^>]*)>/g, (_, before, action, after) => {
-    assert.equal(action, 'candles.html');
-    return '<form' + before + after + '><input type="hidden" name="view" value="' + locale + '-candles">';
-  });
-  assert(!html.includes('assets/images/'), file);
-  pages[view] = {locale, name, lang:page.match(/<html lang="([^"]+)"/)[1], title:page.match(/<title>(.*?)<\/title>/s)[1],
-    description:page.match(/<meta name="description" content="([^"]*)"/)[1], html};
-}
-
-const pictures = {};
-for (const file of photoNames) pictures[file] = inlineFile('assets/images/durance/' + file);
-const css = read('assets/styles/main.css').replace(/url\("\.\.\/fonts\/([^"]+)"\)/g,
-  (_, file) => 'url("' + inlineFile('assets/fonts/' + file) + '")') + '\n' + read('theme.css') + '\n' + read('assets/styles/durance.css');
-assert(!/url\((?!["']?data:)/i.test(css), 'CSS contains a non-embedded asset');
-const symbolSheet = read('assets/images/sprite.svg').replace('<svg ', '<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden" ');
-const notices = {};
-for (const file of ['LICENSE','licenses/popper.txt','licenses/simple-icons.md','assets/images/LICENSE','assets/fonts/OFL.txt','assets/fonts/OFL-Jost.txt','assets/fonts/OFL-PlayfairDisplay.txt']) {
-  notices[file] = read(file);
-}
-
-// Keep the real shop controls and data. Only substitute their file, URL and storage dependencies.
-function replaceKnown(source, before, after, count=1) {
-  assert.equal(source.split(before).length-1, count, before);
-  return source.replaceAll(before, after);
-}
-async function pack() {
-  const adapted = await esbuild.build({
-    entryPoints:[path.join(root, 'src/scripts/durance.js')], bundle:true, write:false, minify:true, format:'iife', target:'es2020',
-    define:{location:'window.DuranceFile.route', 'history.replaceState':'window.DuranceFile.replaceState', localStorage:'window.DuranceFile.storage'},
-    plugins:[{name:'single-html', setup(build) {
-      build.onLoad({filter:/\/(?:durance|storefront-cart|storefront-catalog)\.js$/}, async args => {
-        let contents = fs.readFileSync(args.path,'utf8');
-        switch(path.basename(args.path)) {
-          case 'durance.js':
-            contents = replaceKnown(contents, "data.photo + id + (data.sceneAlts[id] ? '-scene.webp' : '.webp')",
-              "window.DuranceFile.image(id + (data.sceneAlts[id] ? '-scene.webp' : '.webp'))");
-            contents = replaceKnown(contents, 'url.search = location.search;',
-              "const targetView = url.searchParams.get('view');\n    url.search = location.search;\n    url.searchParams.set('view', targetView);");
-            break;
-          case 'storefront-cart.js':
-            contents = replaceKnown(contents, "data.photo + id + '.webp'", "window.DuranceFile.image(id + '.webp')");
-            break;
-          case 'storefront-catalog.js':
-            contents = replaceKnown(contents, "'candles.html?saved=1'", "(window.DuranceFile.catalog + '&saved=1')", 2);
-            contents = replaceKnown(contents, "'candles.html'", 'window.DuranceFile.catalog');
-            break;
+function collectPages() {
+  const pages = {};
+  for (const dir of ['durance', 'durance/order', 'durance/uz', 'durance/uz/order']) {
+    for (const name of files(dir).filter(name => name.endsWith('.html'))) {
+      const route = '/' + dir + '/' + name;
+      // Each document runs in srcdoc. Resolve relative data paths against its virtual URL.
+      pages[route] = read(route).replace(
+        /(<script id="store-data" type="application\/json">)(.+?)(<\/script>)/s,
+        (_, start, raw, end) => {
+          const data = JSON.parse(raw);
+          for (const key of ['shop', 'photo']) {
+            data[key] = new URL(data[key] || './', 'http://localhost' + route).href;
+          }
+          return start + json(data) + end;
         }
-        return {contents, loader:'js', resolveDir:path.dirname(args.path)};
-      });
-    }}]
-  });
-  const result = [
-    '<!doctype html><html lang="ru" data-theme="custom"><head>',
-    '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<meta name="description" content="Durance в Узбекистане"><title>Durance в Узбекистане</title>',
-    '<link rel="icon" type="image/png" href="' + inlineFile('assets/images/durance/favicon.png') + '">',
-    '<style>' + css + '</style></head><body class="storefront">', symbolSheet,
-    '<noscript><main class="wrapper shop-wrap"><h1>Durance в Узбекистане</h1><p>Чтобы посмотреть витрину, скачайте файл и откройте его в браузере с включённым JavaScript.</p></main></noscript>',
-    '<script type="application/json" id="preview-pages">' + jsonText(pages) + '</script>',
-    '<script type="application/json" id="preview-pictures">' + jsonText(pictures) + '</script>',
-    '<script type="application/json" id="third-party-notices">' + jsonText(notices) + '</script>',
-    script(fs.readFileSync(path.join(__dirname, 'open.js'),'utf8')), script(read('assets/scripts/main.js')),
-    script(adapted.outputFiles[0].text), '</body></html>\n'
-  ].join('\n');
-  fs.writeFileSync(out, result);
-  console.log(Object.keys(pages).length + ' views, ' + photoNames.size + ' images, ' + fs.statSync(out).size + ' bytes.');
+      );
+    }
+  }
+  return pages;
 }
-pack().catch(error => { console.error(error); process.exitCode = 1; });
+
+function collectAssets(css) {
+  const types = {
+    '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml',
+    '.otf': 'font/otf', '.ttf': 'font/ttf',
+  };
+  const assets = {};
+  const fonts = new Set(Array.from(css.matchAll(/fonts\/([\w.-]+\.(?:otf|ttf))/g), match => match[1]));
+  function add(file) {
+    const type = types[path.extname(file)];
+    if (type) assets[file] = [type, bytes(file).toString('base64')];
+  }
+  for (const font of [...fonts].sort()) add('/assets/fonts/' + font);
+  for (const image of files('assets/images/durance')) add('/assets/images/durance/' + image);
+  return assets;
+}
+
+function client(name) {
+  // Only the storefront needs the virtual router, tab storage and embedded HTTP handler.
+  const globals = ['location', 'history', 'localStorage', 'sessionStorage', 'fetch'];
+  return esbuild.buildSync({
+    absWorkingDir: root,
+    entryPoints: ['src/scripts/' + name + '.js'],
+    outdir: 'assets/scripts',
+    bundle: true, write: false, minify: true, format: 'iife', target: 'es2020',
+    sourcemap: 'inline',
+    define: name === 'durance' ? Object.fromEntries(globals.map(k => [k, '__durance.' + k])) : {},
+  }).outputFiles[0].text;
+}
+
+function collectSite() {
+  const styles = Object.fromEntries(
+    ['/theme.css', '/assets/styles/main.css', '/assets/styles/durance.css'].map(file => [file, read(file)])
+  );
+  const sources = {};
+  for (const name of files('scripts/durance').filter(name => name.endsWith('.py'))) {
+    sources['durance/' + name] = read('scripts/durance/' + name);
+  }
+  sources['inventory.json'] = read('durance/inventory.json');
+  sources['backend.py'] = read('scripts/standalone/backend.py');
+  const site = {
+    pages: collectPages(),
+    styles,
+    assets: collectAssets(styles['/assets/styles/main.css']),
+    scripts: {
+      '/assets/scripts/main.js': client('main'),
+      '/assets/scripts/durance.js': client('durance'),
+      '/studio.js': read('studio.js'),
+    },
+    sprite: read('assets/images/sprite.svg').replace(
+      '<svg ', '<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;pointer-events:none" '
+    ),
+    worker: [pyodide + 'pyodide.asm.js', pyodide + 'pyodide.js', 'scripts/standalone/worker.js'].map(read).join('\n'),
+    sources,
+  };
+  site.version = hash(JSON.stringify(site)).slice(0, 12);
+  return site;
+}
+
+async function collectRuntime() {
+  // SQLite is distributed separately. Pin it to the exact wheel in Pyodide's lockfile.
+  const { info, packages: { sqlite3 } } = JSON.parse(read(pyodide + 'pyodide-lock.json'));
+  const url = 'https://cdn.jsdelivr.net/pyodide/v' + info.version + '/full/' + sqlite3.file_name;
+  const response = await fetch(url);
+  assert(response.ok, 'SQLite download failed: HTTP ' + response.status);
+  const wheel = Buffer.from(await response.arrayBuffer());
+  assert.equal(hash(wheel), sqlite3.sha256, 'SQLite checksum mismatch');
+  const lock = JSON.stringify({ info, packages: { sqlite3 } });
+  return {
+    'pyodide.asm.wasm': pack(bytes(pyodide + 'pyodide.asm.wasm')),
+    'python_stdlib.zip': pack(bytes(pyodide + 'python_stdlib.zip')),
+    [sqlite3.file_name]: pack(wheel),
+    'pyodide-lock.json': [Buffer.from(lock).toString('base64'), false],
+  };
+}
+
+async function build() {
+  const site = collectSite();
+  const runtime = await collectRuntime();
+  const notices = {
+    'OFL.txt': read('assets/fonts/OFL.txt'),
+    'OFL-Jost.txt': read('assets/fonts/OFL-Jost.txt'),
+    'OFL-PlayfairDisplay.txt': read('assets/fonts/OFL-PlayfairDisplay.txt'),
+    'Morph UI Kit': read('LICENSE'),
+    'Icon sprite': read('assets/images/LICENSE'),
+    'Simple Icons': read('licenses/simple-icons.md'),
+    Pyodide: read('licenses/pyodide.txt'),
+    Popper: read('licenses/popper.txt'),
+  };
+  const embed = (id, data) => '<script id="' + id + '" type="application/json">' + data + '</script>';
+  const bundle = [
+    embed('site', pack(JSON.stringify(site))[0]),
+    embed('runtime', json(runtime)),
+    embed('notices', json(notices)),
+    '<script>\n' + read('scripts/standalone/open.js').replace(/<\/script/gi, '<\\/script') + '</script>',
+  ].join('\n');
+  const html = read('scripts/standalone/template.html').replace('<!-- bundle -->', () => bundle);
+  fs.writeFileSync(path.join(root, 'Durance-Uzbekistan.html'), html);
+  console.log('Durance-Uzbekistan.html:', Object.keys(site.pages).length, 'pages,', Object.keys(site.assets).length, 'assets');
+}
+
+build().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

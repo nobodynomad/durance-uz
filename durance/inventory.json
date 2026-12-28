@@ -1,0 +1,594 @@
+[
+  {
+    "id": "calendar",
+    "sku": "DUR-CALENDAR",
+    "labels": {
+      "ru": [
+        "Адвент-календарь Durance 2026",
+        "24 дня"
+      ],
+      "uz": [
+        "Durance advent taqvimi 2026",
+        "24 kun"
+      ]
+    },
+    "price": 659928,
+    "stock": 12
+  },
+  {
+    "id": "pine-spray",
+    "sku": "DUR-PINE-SPRAY",
+    "labels": {
+      "ru": [
+        "Спрей для дома «Под сосной»",
+        "100 мл"
+      ],
+      "uz": [
+        "«Qarag‘ay ostida» uy spreyi",
+        "100 ml"
+      ]
+    },
+    "price": 263971,
+    "stock": 12
+  },
+  {
+    "id": "cherry-spray",
+    "sku": "DUR-CHERRY-SPRAY",
+    "labels": {
+      "ru": [
+        "Спрей для дома «Бархатная вишня»",
+        "100 мл"
+      ],
+      "uz": [
+        "«Baxmal olcha» uy spreyi",
+        "100 ml"
+      ]
+    },
+    "price": 263971,
+    "stock": 12
+  },
+  {
+    "id": "rose-spray",
+    "sku": "DUR-ROSE-SPRAY",
+    "labels": {
+      "ru": [
+        "Спрей для дома «Роза султана»",
+        "100 мл"
+      ],
+      "uz": [
+        "«Sulton atirguli» uy spreyi",
+        "100 ml"
+      ]
+    },
+    "price": 263971,
+    "stock": 12
+  },
+  {
+    "id": "camellia",
+    "sku": "DUR-CAMELLIA",
+    "labels": {
+      "ru": [
+        "Рефил для диффузора «Белая камелия»",
+        "250 мл"
+      ],
+      "uz": [
+        "«Oq kameliya» diffuzor to‘ldirgichi",
+        "250 ml"
+      ]
+    },
+    "price": 345677,
+    "stock": 12
+  },
+  {
+    "id": "orange-spray",
+    "sku": "DUR-ORANGE-SPRAY",
+    "labels": {
+      "ru": [
+        "Спрей для дома «Апельсин и корица»",
+        "100 мл"
+      ],
+      "uz": [
+        "«Apelsin va dolchin» uy spreyi",
+        "100 ml"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "jasmine",
+    "sku": "045240",
+    "labels": {
+      "ru": [
+        "Ароматическая свеча «Жасмин»",
+        "180 г"
+      ],
+      "uz": [
+        "Yasmin xushbo‘y shami",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "neroli",
+    "sku": "DUR-NEROLI",
+    "labels": {
+      "ru": [
+        "Парфюмерная вода «Цветок апельсина»",
+        "50 мл"
+      ],
+      "uz": [
+        "«Apelsin guli» parfyumeriya suvi",
+        "50 ml"
+      ]
+    },
+    "price": 628503,
+    "stock": 12
+  },
+  {
+    "id": "cotton-musk",
+    "sku": "DUR-COTTON-MUSK",
+    "labels": {
+      "ru": [
+        "Хлопковый мускус",
+        "180 г"
+      ],
+      "uz": [
+        "Paxta va mushk",
+        "180 g"
+      ]
+    },
+    "price": 439952,
+    "stock": 12
+  },
+  {
+    "id": "orange-blossom-eternelles",
+    "sku": "DUR-ORANGE-BLOSSOM-ETERNELLES",
+    "labels": {
+      "ru": [
+        "Флёрдоранж Les Éternelles",
+        "180 г"
+      ],
+      "uz": [
+        "Les Éternelles apelsin guli",
+        "180 g"
+      ]
+    },
+    "price": 439952,
+    "stock": 12
+  },
+  {
+    "id": "sparkling-verbena",
+    "sku": "DUR-SPARKLING-VERBENA",
+    "labels": {
+      "ru": [
+        "Искристая вербена",
+        "180 г"
+      ],
+      "uz": [
+        "Tetiklantiruvchi verbena",
+        "180 g"
+      ]
+    },
+    "price": 439952,
+    "stock": 12
+  },
+  {
+    "id": "precious-iris",
+    "sku": "DUR-PRECIOUS-IRIS",
+    "labels": {
+      "ru": [
+        "Драгоценный ирис",
+        "180 г"
+      ],
+      "uz": [
+        "Nafis iris",
+        "180 g"
+      ]
+    },
+    "price": 439952,
+    "stock": 12
+  },
+  {
+    "id": "kitchen-candle",
+    "sku": "DUR-KITCHEN-CANDLE",
+    "labels": {
+      "ru": [
+        "Свеча для кухни",
+        "180 г"
+      ],
+      "uz": [
+        "Oshxona uchun sham",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "relaxing-candle",
+    "sku": "DUR-RELAXING-CANDLE",
+    "labels": {
+      "ru": [
+        "Расслабляющая свеча",
+        "200 г"
+      ],
+      "uz": [
+        "Orom shami",
+        "200 g"
+      ]
+    },
+    "price": 377102,
+    "stock": 12
+  },
+  {
+    "id": "cinnamon",
+    "sku": "DUR-CINNAMON",
+    "labels": {
+      "ru": [
+        "Апельсин и корица",
+        "180 г"
+      ],
+      "uz": [
+        "Apelsin va dolchin",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "cotton",
+    "sku": "045248",
+    "labels": {
+      "ru": [
+        "Цветок хлопка",
+        "180 г"
+      ],
+      "uz": [
+        "G‘o‘za guli",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "fig",
+    "sku": "DUR-FIG",
+    "labels": {
+      "ru": [
+        "Инжирное молоко",
+        "180 г"
+      ],
+      "uz": [
+        "Anjir suti",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "linen",
+    "sku": "DUR-LINEN",
+    "labels": {
+      "ru": [
+        "Чистый лён",
+        "180 г"
+      ],
+      "uz": [
+        "Toza mato",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "lavender",
+    "sku": "DUR-LAVENDER",
+    "labels": {
+      "ru": [
+        "Лаванда",
+        "180 г"
+      ],
+      "uz": [
+        "Lavanda",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "madeleine",
+    "sku": "DUR-MADELEINE",
+    "labels": {
+      "ru": [
+        "Мадлен",
+        "180 г"
+      ],
+      "uz": [
+        "Madlen",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "mimosa",
+    "sku": "DUR-MIMOSA",
+    "labels": {
+      "ru": [
+        "Цветущая мимоза",
+        "180 г"
+      ],
+      "uz": [
+        "Gullagan mimoza",
+        "180 g"
+      ]
+    },
+    "price": 252972,
+    "stock": 12
+  },
+  {
+    "id": "monoi",
+    "sku": "DUR-MONOI",
+    "labels": {
+      "ru": [
+        "Цветок монои",
+        "180 г"
+      ],
+      "uz": [
+        "Monoi guli",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "orange-flower",
+    "sku": "DUR-ORANGE-FLOWER",
+    "labels": {
+      "ru": [
+        "Цветок апельсина",
+        "180 г"
+      ],
+      "uz": [
+        "Apelsin guli",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "patchouli",
+    "sku": "DUR-PATCHOULI",
+    "labels": {
+      "ru": [
+        "Пачули",
+        "180 г"
+      ],
+      "uz": [
+        "Pachuli",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "precious-amber",
+    "sku": "DUR-PRECIOUS-AMBER",
+    "labels": {
+      "ru": [
+        "Драгоценная амбра",
+        "180 г"
+      ],
+      "uz": [
+        "Qimmatbaho ambra",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "precious-wood",
+    "sku": "DUR-PRECIOUS-WOOD",
+    "labels": {
+      "ru": [
+        "Ценные породы дерева",
+        "180 г"
+      ],
+      "uz": [
+        "Qimmatbaho yog‘och",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "eucalyptus",
+    "sku": "DUR-EUCALYPTUS",
+    "labels": {
+      "ru": [
+        "Эвкалипт",
+        "180 г"
+      ],
+      "uz": [
+        "Evkalipt",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "rose",
+    "sku": "DUR-ROSE",
+    "labels": {
+      "ru": [
+        "Роза",
+        "180 г"
+      ],
+      "uz": [
+        "Atirgul",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "sea-mist",
+    "sku": "DUR-SEA-MIST",
+    "labels": {
+      "ru": [
+        "Морская дымка",
+        "180 г"
+      ],
+      "uz": [
+        "Dengiz tumani",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "silver-cedar",
+    "sku": "DUR-SILVER-CEDAR",
+    "labels": {
+      "ru": [
+        "Серебристый кедр",
+        "180 г"
+      ],
+      "uz": [
+        "Kumushrang kedr",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "soft-peony",
+    "sku": "DUR-SOFT-PEONY",
+    "labels": {
+      "ru": [
+        "Нежный пион",
+        "180 г"
+      ],
+      "uz": [
+        "Mayin sallagul",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "vanilla",
+    "sku": "DUR-VANILLA",
+    "labels": {
+      "ru": [
+        "Изысканная ваниль",
+        "180 г"
+      ],
+      "uz": [
+        "Nafis vanil",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "verbena",
+    "sku": "DUR-VERBENA",
+    "labels": {
+      "ru": [
+        "Вербена",
+        "180 г"
+      ],
+      "uz": [
+        "Verbena",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "vineyard-peach",
+    "sku": "DUR-VINEYARD-PEACH",
+    "labels": {
+      "ru": [
+        "Виноградный персик",
+        "180 г"
+      ],
+      "uz": [
+        "Uzumzor shaftolisi",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "white-camellia-candle",
+    "sku": "DUR-WHITE-CAMELLIA-CANDLE",
+    "labels": {
+      "ru": [
+        "Белая камелия",
+        "180 г"
+      ],
+      "uz": [
+        "Oq kameliya",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "musk-petals",
+    "sku": "DUR-MUSK-PETALS",
+    "labels": {
+      "ru": [
+        "Мускусные лепестки",
+        "180 г"
+      ],
+      "uz": [
+        "Mushk va gulbarglar",
+        "180 g"
+      ]
+    },
+    "price": 361389,
+    "stock": 12
+  },
+  {
+    "id": "shooting-star",
+    "sku": "DUR-SHOOTING-STAR",
+    "labels": {
+      "ru": [
+        "Падающая звезда",
+        "180 г"
+      ],
+      "uz": [
+        "Uchar yulduz",
+        "180 g"
+      ]
+    },
+    "price": 274970,
+    "stock": 12
+  }
+]

@@ -76,7 +76,7 @@ export function renderCotton(shell) {
 
 // Product reference: https://durance-uk.com/product/perfumed-candle-180g-jasmine/
 export function renderJasmine(shell) {
-  const { t, e, photoTag, icon, breadcrumbs, saveButton, formatMoney } = shell;
+  const { t, e, photoTag, icon, breadcrumbs, saveButton, addToCart, formatMoney } = shell;
   const p = t.product;
   const item = candles.jasmine;
   const name = t.products.jasmine[0];
@@ -103,13 +103,13 @@ export function renderJasmine(shell) {
       <p class="product-description">${t.pdpBody}</p>
       <p class="product-pricing"><strong class="text-metric">${formatMoney(item.price)}</strong></p>
       ${attributes([[p.profile, p.character], [t.filter, t.family[item.family]], [p.burn, t.duration]])}
-      <form class="product-purchase" data-cart-product="jasmine" data-quantity-error="${p.quantityError}" data-quantity-limit="${p.quantityLimit}">
+      <form class="product-purchase" data-cart-product="jasmine" data-quantity-error="${p.quantityError}">
         <label class="text-label" for="product-quantity">${p.quantity}</label><div class="purchase-controls">
           <div class="input-text quantity-control">
             <button type="button" class="btn btn--ghost btn--icon" name="decrease" aria-label="${e.minus}" aria-controls="product-quantity" disabled>${icon('subtract', 'icon--sm')}</button>
             <input id="product-quantity" class="input-text__input text-numeric" type="number" inputmode="numeric" name="quantity" min="1" max="${Number.MAX_SAFE_INTEGER}" step="1" value="1" required>
             <button type="button" class="btn btn--ghost btn--icon" name="increase" aria-label="${e.plus}" aria-controls="product-quantity">${icon('add', 'icon--sm')}</button>
-          </div><button type="submit" class="btn btn--primary btn--lg buy-action">${icon('cart', 'icon--sm')}${e.basketAdd}</button>
+          </div>${addToCart('jasmine', { quantity: true })}
         </div></form>
       <p class="product-sku text-caption">${p.sku} ${item.sku}</p>
     </section></div>

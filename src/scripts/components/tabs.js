@@ -10,8 +10,8 @@
 /**
  * Initialize all tabs
  */
-export function initTabs() {
-	const containers = document.querySelectorAll('.tabs');
+export function initTabs(root = document) {
+	const containers = root.querySelectorAll('.tabs:not([data-tabs-initialized])');
 
 	containers.forEach((container, containerIndex) => {
 		const tabList = container.querySelector('.tabs__list');
@@ -22,6 +22,7 @@ export function initTabs() {
 			console.warn('⚠️ No tabs or panels found in:', container);
 			return;
 		}
+		container.dataset.tabsInitialized = '';
 
 		if (triggers.length !== panels.length) {
 			console.warn('⚠️ Mismatch between tabs and panels count in:', container);

@@ -19,6 +19,12 @@
 	border: get-token("border-width", "default") solid get-token("color", "border", "neutral", 1);
 	border-radius: get-token("border-radius", "none");
 
+	@media (hover: hover) {
+		&:hover:not([data-validation-status]):has(:where(.input-text__input:enabled:not([aria-invalid="true"]))) {
+			border-color: get-token("color", "border", "control-hover");
+		}
+	}
+
 	// Adjust horizontal padding based on trailing action
 	&:has(.input-text__action) {
 		padding-inline-end: get-token("space", 050);

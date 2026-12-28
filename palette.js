@@ -20,11 +20,14 @@
     'foreground-neutral-2': 'Подписи и пояснения', 'foreground-neutral-3': 'Подсказка в пустом поле',
     'foreground-control-icon': 'Иконки полей ввода', 'foreground-disabled': 'Текст недоступного элемента',
     'foreground-button-secondary-hover': 'Текст кнопки Secondary при наведении',
-    'foreground-on-emphasis': 'Текст на основной кнопке', 'foreground-inverted': 'Текст на тёмном фоне',
+    'foreground-on-emphasis': 'Текст на основной кнопке',
+    'foreground-inverted-1': 'Основной текст на тёмном фоне',
+    'foreground-inverted-2': 'Подписи и пояснения на тёмном фоне',
     'foreground-accent': 'Акцентный текст и выбранная вкладка', 'foreground-link-1-rest': 'Основная ссылка',
     'foreground-link-1-hover': 'Основная ссылка при наведении', 'foreground-link-2-rest': 'Второстепенная ссылка',
     'foreground-link-2-hover': 'Второстепенная ссылка при наведении', 'foreground-link-on-emphasis-rest': 'Ссылка на акцентном фоне',
     'foreground-link-on-emphasis-hover': 'Ссылка на акцентном фоне при наведении', 'border-neutral-1': 'Контуры полей ввода',
+    'border-control-hover': 'Контуры полей ввода и чекбоксов при наведении',
     'border-neutral-2': 'Границы карточек и разделители', 'border-accent-1': 'Акцентный контур и обводка кнопки Secondary',
     'border-accent-2': 'Светлый акцентный контур', 'border-disabled': 'Контур недоступного элемента',
     'border-on-emphasis-1': 'Контур на акцентном фоне', 'border-on-emphasis-2': 'Второй контур на акцентном фоне',
@@ -125,6 +128,9 @@
     const info = make('div');
     info.append(make('span', title), make('code', role));
     const select = options.cloneNode(true);
+    select.className = 'select__input';
+    const control = make('span', undefined, 'select');
+    control.append(select);
     select.dataset.role = role;
     select.setAttribute('aria-label', title);
     select.add(new Option('По умолчанию' + (defaultShade ? ' · ' + familyName(defaultShade) : ''), ''), 0);
@@ -143,10 +149,12 @@
       finally {
         saving = false;
         refreshView();
-        if (document.activeElement === document.body) select.focus({preventScroll:true});
+        if (document.activeElement === document.body) {
+          (control.querySelector('.select__control') || select).focus({preventScroll:true});
+        }
       }
     });
-    row.append(chip, info, select);
+    row.append(chip, info, control);
     document.getElementById('role-list').append(row);
     rows.set(role, {row, select, title});
   }
@@ -166,6 +174,7 @@
       if (!row.hidden) count++;
       select.disabled = !studio.state || saving;
       select.value = chosen;
+      select.dispatchEvent(new Event('morph:select-sync'));
     }
     document.getElementById('empty-roles').hidden = count !== 0;
   }

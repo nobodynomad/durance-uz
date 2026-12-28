@@ -57,14 +57,14 @@ export function initCatalog(data, items, favorites, updateLanguageLinks) {
     showResults();
   }
 
-  function showResults() {
+  function showResults(pricesChanged = false) {
     const query = new URLSearchParams(location.search);
     const needle = normalize(query.get('q') || '');
     const family = Object.hasOwn(data.family, query.get('family')) ? query.get('family') : '';
     const type = Object.hasOwn(data.collections, query.get('type')) ? query.get('type') : 'all';
     const min = priceLimit(query.get('min_uzs'), 0);
     const max = priceLimit(query.get('max_uzs'), Infinity);
-    if (order !== sort.value) {
+    if (order !== sort.value || (pricesChanged && ['price', 'price-desc'].includes(order))) {
       order = sort.value;
       if (Object.hasOwn(data.catalog.orders, order)) {
         ordered = [...data.catalog.orders[order].map(id => ids.get(id)), ...offerCards];
@@ -142,6 +142,7 @@ export function initCatalog(data, items, favorites, updateLanguageLinks) {
   fields.max_uzs.value = params.get('max_uzs') || '';
   fields.stock.checked = params.get('stock') === '1';
   sort.value = [...sort.options].some(option => option.value === params.get('sort')) ? params.get('sort') : 'default';
+  sort.dispatchEvent(new Event('morph:select-sync'));
   validateRange();
   if (savedOnly) {
     catalog.querySelector('[data-catalog-title]').textContent = data.savedTitle;
@@ -152,7 +153,7 @@ export function initCatalog(data, items, favorites, updateLanguageLinks) {
     catalog.querySelector('[data-collection="christmas"]').textContent = data.offerCollections.christmas;
     catalog.querySelector('[data-filter-reset]').href = 'candles.html?saved=1';
     for (const block of catalog.querySelectorAll('[data-browse-only]')) block.hidden = true;
-    document.querySelector('.shop-nav a[aria-current]')?.removeAttribute('aria-current');
+    document.querySelector('#shop-menu a[aria-current]')?.removeAttribute('aria-current');
     document.title = data.savedTitle + ' · ' + data.shopTitle;
   }
   const wide = window.matchMedia('(min-width: 64rem)');

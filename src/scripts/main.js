@@ -9,6 +9,8 @@ import { initAccordions } from './components/accordion.js';
 import { initDrawers } from './components/drawer.js';
 import { initDropdowns } from './components/dropdown.js';
 import { initModals } from './components/modal.js';
+import { initSelects } from './components/select.js';
+import { initSiteNavigation } from './components/site-navigation.js';
 import { initTabs } from './components/tabs.js';
 import { initTooltips } from './components/tooltip.js';
 import { initTextInputs } from './components/input-text.js';
@@ -32,6 +34,8 @@ function onReady() {
   initDrawers();
   initDropdowns();
   initModals();
+  initSelects();
+  initSiteNavigation();
   initTabs();
   initTooltips();
   initTextInputs();

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru" data-theme="custom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Страница оплаты">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/durance/favicon.png">
+  <title>Страница оплаты · Durance в Узбекистане</title>
+  <link rel="alternate" hreflang="ru" href="../order/provider.html">
+  <link rel="alternate" hreflang="uz-Latn" href="../uz/order/provider.html">
+  <link rel="stylesheet" href="../../assets/styles/main.css">
+  <link rel="stylesheet" href="../../theme.css" id="project-theme">
+  <link rel="stylesheet" href="../../assets/styles/durance.css">
+  <script src="../../assets/scripts/main.js" defer></script>
+  <script src="../../studio.js" defer></script>
+  <script src="../../assets/scripts/durance.js" defer></script>
+</head>
+<body class="storefront">
+  
+  <dialog id="shop-payment" class="checkout-dialog" aria-labelledby="payment-title">
+    <div class="checkout-screen">
+      <div class="wrapper shop-wrap commerce-shell checkout-content">
+        <h1 id="payment-title" class="checkout-title" tabindex="-1" autofocus>Оплата заказа</h1>
+        <button type="button" class="btn btn--ghost btn--icon checkout-close" data-checkout-close aria-label="Закрыть"><svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../assets/images/sprite.svg#icon-dismiss-regular"></use></svg></button>
+        <div id="order-app" data-page="provider" aria-busy="true"><div class="order-skeleton" role="status" aria-label="Загрузка"><i></i><i></i><i></i></div></div>
+      </div>
+      <footer class="footer-body checkout-footer">
+        <div class="wrapper shop-wrap checkout-footer__inner">
+          <address class="checkout-footer__contacts">
+            <a class="link link--subtle checkout-footer__phone" href="tel:+998933992552">+998 93 399 25 52</a>
+            <a class="link link--subtle" href="mailto:info@durance.uz">info@durance.uz</a>
+          </address>
+          <ul class="checkout-footer__links" role="list"><li><a class="link link--subtle" href="../order/terms.html#delivery" target="_blank" rel="noopener">Доставка и оплата</a></li><li><a class="link link--subtle" href="../order/terms.html#returns" target="_blank" rel="noopener">Возврат и обмен</a></li><li><a class="link link--subtle" href="../order/terms.html#rewards" target="_blank" rel="noopener">Программа лояльности</a></li></ul>
+        </div>
+      </footer>
+    </div>
+  </dialog><noscript>Для оплаты заказа включите JavaScript. <a href="../order/account.html">Личный кабинет</a></noscript>
+  <dialog id="shop-checkout" class="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="checkout-screen">
+      <div class="wrapper shop-wrap commerce-shell checkout-content">
+        <h2 id="checkout-title" class="checkout-title">Оформление заказа</h2>
+        <button type="button" class="btn btn--ghost btn--icon checkout-close" data-checkout-close aria-label="Закрыть" autofocus><svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../assets/images/sprite.svg#icon-dismiss-regular"></use></svg></button>
+        <div id="checkout-app" aria-busy="true"><div class="order-skeleton" role="status" aria-label="Загрузка"><i></i><i></i><i></i></div></div>
+      </div>
+      <footer class="footer-body checkout-footer">
+        <div class="wrapper shop-wrap checkout-footer__inner">
+          <address class="checkout-footer__contacts">
+            <a class="link link--subtle checkout-footer__phone" href="tel:+998933992552">+998 93 399 25 52</a>
+            <a class="link link--subtle" href="mailto:info@durance.uz">info@durance.uz</a>
+          </address>
+          <ul class="checkout-footer__links" role="list"><li><a class="link link--subtle" href="../order/terms.html#delivery" target="_blank" rel="noopener">Доставка и оплата</a></li><li><a class="link link--subtle" href="../order/terms.html#returns" target="_blank" rel="noopener">Возврат и обмен</a></li><li><a class="link link--subtle" href="../order/terms.html#rewards" target="_blank" rel="noopener">Программа лояльности</a></li></ul>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+  <dialog class="quick-view" aria-labelledby="preview-title">
+      <form method="dialog"><button class="btn btn--icon btn--ghost preview-close" aria-label="Закрыть" autofocus><svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../assets/images/sprite.svg#icon-dismiss-regular"></use></svg></button></form>
+      <div class="preview-content"><div class="preview-photo"><img data-preview-photo width="600" height="600" alt=""></div>
+        <div class="preview-copy"><p class="eyebrow" data-preview-collection></p><h2 id="preview-title"></h2><p class="text-label" data-preview-meta></p>
+          <p data-preview-description></p><p class="text-label" data-preview-price></p><span class="cart-action">
+      <button class="btn btn--primary buy-action" type="button" data-cart-add="fig"><svg class="icon icon--sm" aria-hidden="true" focusable="false" width="20" height="20"><use href="../../assets/images/sprite.svg#icon-cart-regular"></use></svg><span data-cart-label>В корзину</span></button>
+      <button type="button" class="btn btn--primary buy-action" data-cart-go data-drawer-target="shop-cart" aria-controls="shop-cart" aria-haspopup="dialog" hidden><svg class="icon icon--sm" aria-hidden="true" focusable="false" width="20" height="20"><use href="../../assets/images/sprite.svg#icon-cart-regular"></use></svg>Перейти в корзину</button>
+      <span class="cart-feedback" data-error-box role="status"></span></span><button type="button" class="btn save-action" data-save="fig" aria-pressed="false" aria-label="В избранное · Инжирное молоко">
+      <svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../assets/images/sprite.svg#icon-heart-regular"></use></svg><span data-save-label>В избранное</span>
+    </button></div>
+      </div></dialog>
+  <dialog id="shop-cart" class="drawer drawer--end cart-drawer" aria-labelledby="cart-drawer-title">
+    <div class="drawer__backdrop" aria-hidden="true"></div>
+    <div class="drawer__wrapper">
+      <header class="cart-drawer__header">
+        <h2 id="cart-drawer-title">Корзина</h2>
+        <div class="cart-drawer__actions">
+          <button type="button" class="btn btn--ghost" data-act="clear" hidden>Очистить</button>
+          <button type="button" class="btn btn--ghost btn--icon" data-drawer-hide="shop-cart" aria-label="Закрыть" autofocus><svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../assets/images/sprite.svg#icon-dismiss-regular"></use></svg></button>
+        </div>
+      </header>
+      <div class="cart-drawer__body">
+        <div data-cart-items><div class="order-skeleton" role="status" aria-label="Загрузка"><i></i><i></i><i></i></div></div>
+        <p class="order-error" role="alert" data-error-box></p>
+        <button type="button" class="btn btn--secondary" data-act="retry" hidden>Повторить</button>
+        <section class="cart-recommendations" aria-labelledby="cart-recommendations-title" hidden>
+          <div class="cart-recommendations__heading">
+            <h3 id="cart-recommendations-title">Подобрали для вас</h3>
+            <div class="cart-recommendations__controls" hidden>
+              <button type="button" class="btn btn--ghost btn--icon btn--sm" data-recommendation-scroll="previous" aria-controls="cart-recommendations-list" aria-label="Предыдущие товары"><svg class="icon icon--sm" aria-hidden="true" focusable="false" width="20" height="20"><use href="../../assets/images/sprite.svg#icon-arrow-left-regular"></use></svg></button>
+              <button type="button" class="btn btn--ghost btn--icon btn--sm" data-recommendation-scroll="next" aria-controls="cart-recommendations-list" aria-label="Следующие товары"><svg class="icon icon--sm" aria-hidden="true" focusable="false" width="20" height="20"><use href="../../assets/images/sprite.svg#icon-arrow-right-regular"></use></svg></button>
+            </div>
+          </div>
+          <ul id="cart-recommendations-list" class="cart-recommendations__list" role="list"></ul>
+        </section>
+      </div>
+      <div class="cart-drawer__footer" data-cart-summary hidden></div>
+    </div>
+  </dialog>
+  <dialog id="shop-auth" class="drawer drawer--end auth-drawer" aria-labelledby="shop-auth-title">
+    <div class="drawer__backdrop" aria-hidden="true"></div>
+    <div class="drawer__wrapper">
+      <button type="button" class="btn btn--ghost btn--icon drawer__close" data-drawer-hide="shop-auth" aria-label="Закрыть" autofocus><svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../assets/images/sprite.svg#icon-dismiss-regular"></use></svg></button>
+      <div class="commerce-shell auth-drawer__content" data-auth-form></div>
+    </div>
+  </dialog>
+  <div class="cart-toast" data-cart-toast popover="manual" role="status" hidden>
+    <span class="cart-toast__photo product-pack"><img data-cart-toast-photo width="64" height="64" alt=""></span>
+    <div class="cart-toast__details">
+      <span class="cart-toast__status"><svg class="icon icon--xs" aria-hidden="true" focusable="false" width="20" height="20"><use href="../../assets/images/sprite.svg#icon-cart-regular"></use></svg>Товар добавлен в корзину</span>
+      <strong class="cart-toast__product" data-cart-toast-product></strong>
+      <small class="cart-toast__size" data-cart-toast-size></small>
+    </div>
+  </div>
+  <script id="store-data" type="application/json">{"shop":"../","cartProducts":{"cotton-musk":["Хлопковый мускус","180 г",439952],"orange-blossom-eternelles":["Флёрдоранж Les Éternelles","180 г",439952],"sparkling-verbena":["Искристая вербена","180 г",439952],"precious-iris":["Драгоценный ирис","180 г",439952],"kitchen-candle":["Свеча для кухни","180 г",361389],"relaxing-candle":["Расслабляющая свеча","200 г",377102],"madeleine":["Мадлен","180 г",361389],"mimosa":["Цветущая мимоза","180 г",252972],"monoi":["Цветок монои","180 г",361389],"orange-flower":["Цветок апельсина","180 г",361389],"patchouli":["Пачули","180 г",361389],"precious-amber":["Драгоценная амбра","180 г",361389],"precious-wood":["Ценные породы дерева","180 г",361389],"eucalyptus":["Эвкалипт","180 г",361389],"rose":["Роза","180 г",361389],"sea-mist":["Морская дымка","180 г",361389],"silver-cedar":["Серебристый кедр","180 г",361389],"soft-peony":["Нежный пион","180 г",361389],"vanilla":["Изысканная ваниль","180 г",361389],"verbena":["Вербена","180 г",361389],"vineyard-peach":["Виноградный персик","180 г",361389],"white-camellia-candle":["Белая камелия","180 г",361389],"musk-petals":["Мускусные лепестки","180 г",361389],"shooting-star":["Падающая звезда","180 г",274970],"jasmine":["Ароматическая свеча «Жасмин»","180 г",361389],"fig":["Инжирное молоко","180 г",361389],"cotton":["Цветок хлопка","180 г",361389],"lavender":["Лаванда","180 г",361389],"cinnamon":["Апельсин и корица","180 г",361389],"linen":["Чистый лён","180 г",361389],"calendar":["Адвент-календарь Durance 2026","24 дня",659928],"pine-spray":["Спрей для дома «Под сосной»","100 мл",263971],"cherry-spray":["Спрей для дома «Бархатная вишня»","100 мл",263971],"rose-spray":["Спрей для дома «Роза султана»","100 мл",263971],"camellia":["Рефил для диффузора «Белая камелия»","250 мл",345677],"orange-spray":["Спрей для дома «Апельсин и корица»","100 мл",361389],"neroli":["Парфюмерная вода «Цветок апельсина»","50 мл",628503]},"cart":"Корзина","basketAdd":"В корзину","products":{"cotton-musk":["Хлопковый мускус","Нежный пудровый аромат хлопка и белого мускуса из коллекции Les Éternelles."],"orange-blossom-eternelles":["Флёрдоранж Les Éternelles","Свежие белые цветы апельсина с лёгким пудровым оттенком."],"sparkling-verbena":["Искристая вербена","Цитрусовый аромат вербены с травянистыми нотами из коллекции Les Éternelles."],"precious-iris":["Драгоценный ирис","Ирис, цветочная пудра и мягкие древесные ноты."],"kitchen-candle":["Свеча для кухни","Свежие травы и цитрусы для кухни после приготовления еды."],"relaxing-candle":["Расслабляющая свеча","Лаванда, цветы апельсина и мускус в расслабляющей свече Durance."],"madeleine":["Мадлен","Тёплый аромат французского бисквитного печенья."],"mimosa":["Цветущая мимоза","Мягкий цветочный аромат мимозы с пудровыми оттенками."],"monoi":["Цветок монои","Солнечный аромат белых цветов с тропическими нотами."],"orange-flower":["Цветок апельсина","Свежий цветочный аромат классической свечи с флёрдоранжем."],"patchouli":["Пачули","Глубокий древесный аромат с землистыми нотами пачули."],"precious-amber":["Драгоценная амбра","Тёплая амбра с мягкими пряными оттенками."],"precious-wood":["Ценные породы дерева","Насыщенный древесный аромат с мягким мускусным шлейфом."],"eucalyptus":["Эвкалипт","Прохладный, травянистый аромат листьев эвкалипта."],"rose":["Роза","Аромат розовых лепестков с лёгким пудровым оттенком."],"sea-mist":["Морская дымка","Свежий морской аромат с минеральными нотами."],"silver-cedar":["Серебристый кедр","Сухой древесный аромат свежего кедра."],"soft-peony":["Нежный пион","Воздушный цветочный аромат раскрывшегося пиона."],"vanilla":["Изысканная ваниль","Сладкий сливочный аромат ванили."],"verbena":["Вербена","Свежая зелень вербены с цитрусовым оттенком."],"vineyard-peach":["Виноградный персик","Белый персик и абрикос с нотами розы, сандала и ванили."],"white-camellia-candle":["Белая камелия","Белые цветы камелии с нежным пудровым шлейфом."],"musk-petals":["Мускусные лепестки","Жасмин, фиалка и флёрдоранж на основе из мускуса и бобов тонка."],"shooting-star":["Падающая звезда","Бергамот, жасмин и мускус в свече из рождественской коллекции."],"jasmine":["Жасмин","Белые цветы, тубероза и мягкий кедр."],"fig":["Инжирное молоко","Нежный аромат спелого инжира с молочными оттенками."],"cotton":["Цветок хлопка","Мягкий, пудровый аромат с ощущением свежего белья."],"lavender":["Лаванда","Травянистый аромат лаванды из Прованса."],"cinnamon":["Апельсин и корица","Цитрусовая свежесть апельсина и тёплая пряность корицы."],"linen":["Чистый лён","Свежий аромат только что выстиранного белья."]},"candles":{"jasmine":{"collection":"classic","family":"floral","price":361389,"sku":"045240","points":23,"rewardValue":3614},"cotton-musk":{"collection":"natural","family":"soft","price":439952,"points":28,"rewardValue":4400},"orange-blossom-eternelles":{"collection":"natural","family":"floral","price":439952,"points":28,"rewardValue":4400},"sparkling-verbena":{"collection":"natural","family":"fresh","price":439952,"points":28,"rewardValue":4400},"precious-iris":{"collection":"natural","family":"floral","price":439952,"points":28,"rewardValue":4400},"kitchen-candle":{"collection":"functional","family":"soft","price":361389,"points":23,"rewardValue":3614},"relaxing-candle":{"collection":"classic","family":"floral","price":377102,"grams":200,"points":24,"rewardValue":3771},"cinnamon":{"collection":"classic","family":"spicy","price":361389,"points":23,"rewardValue":3614},"cotton":{"collection":"classic","family":"soft","price":361389,"sku":"045248","points":23,"rewardValue":3614},"fig":{"collection":"classic","family":"fruity","price":361389,"points":23,"rewardValue":3614},"linen":{"collection":"classic","family":"fresh","price":361389,"points":23,"rewardValue":3614},"lavender":{"collection":"classic","family":"floral","price":361389,"points":23,"rewardValue":3614},"madeleine":{"collection":"classic","family":"fruity","price":361389,"points":23,"rewardValue":3614},"mimosa":{"collection":"classic","family":"floral","price":252972,"previous":361389,"points":17,"rewardValue":2671},"monoi":{"collection":"classic","family":"floral","price":361389,"points":23,"rewardValue":3614},"orange-flower":{"collection":"classic","family":"floral","price":361389,"points":23,"rewardValue":3614},"patchouli":{"collection":"classic","family":"spicy","price":361389,"points":23,"rewardValue":3614},"precious-amber":{"collection":"classic","family":"spicy","price":361389,"points":23,"rewardValue":3614},"precious-wood":{"collection":"classic","family":"spicy","price":361389,"points":23,"rewardValue":3614},"eucalyptus":{"collection":"functional","family":"fresh","price":361389,"points":23,"rewardValue":3614},"rose":{"collection":"classic","family":"floral","price":361389,"points":23,"rewardValue":3614},"sea-mist":{"collection":"classic","family":"fresh","price":361389,"points":23,"rewardValue":3614},"silver-cedar":{"collection":"classic","family":"spicy","price":361389,"points":23,"rewardValue":3614},"soft-peony":{"collection":"classic","family":"floral","price":361389,"points":23,"rewardValue":3614},"vanilla":{"collection":"classic","family":"fruity","price":361389,"points":23,"rewardValue":3614},"verbena":{"collection":"classic","family":"fresh","price":361389,"points":23,"rewardValue":3614},"vineyard-peach":{"collection":"classic","family":"fruity","price":361389,"points":23,"rewardValue":3614},"white-camellia-candle":{"collection":"classic","family":"soft","price":361389,"points":23,"rewardValue":3614},"musk-petals":{"collection":"classic","family":"soft","price":361389,"points":23,"rewardValue":3614},"shooting-star":{"collection":"seasonal","family":"soft","price":274970,"previous":392814,"christmas":true,"points":18,"rewardValue":2828}},"extraOffers":{"calendar":{"price":659928,"previous":942754,"points":42,"rewardValue":6599,"collection":"christmas"},"pine-spray":{"family":"spicy","price":263971,"previous":377102,"points":17,"rewardValue":2671,"collection":"christmas"},"cherry-spray":{"family":"fruity","price":263971,"previous":377102,"points":17,"rewardValue":2671,"collection":"christmas"},"rose-spray":{"family":"floral","price":263971,"previous":377102,"points":17,"rewardValue":2671,"collection":"christmas"},"camellia":{"price":345677,"points":22,"rewardValue":3457,"collection":"daily"},"orange-spray":{"price":361389,"points":23,"rewardValue":3614,"collection":"daily"},"neroli":{"price":628503,"points":40,"rewardValue":6285,"collection":"daily"}},"offerCollections":{"christmas":"Праздничная коллекция","daily":"Ароматы повседневных ритуалов"},"bonus":"Бонусы","collections":{"all":"Все свечи","classic":"Классические","natural":"Натуральные","seasonal":"Сезонные","functional":"Специального назначения","christmas":"Рождественские"},"otherNames":{"calendar":"Durance advent taqvimi 2026","pine-spray":"«Qarag‘ay ostida» uy spreyi","cherry-spray":"«Baxmal olcha» uy spreyi","rose-spray":"«Sulton atirguli» uy spreyi","camellia":"«Oq kameliya» diffuzor to‘ldirgichi","orange-spray":"«Apelsin va dolchin» uy spreyi","jasmine":"Yasmin","neroli":"«Apelsin guli» parfyumeriya suvi","cotton-musk":"Paxta va mushk","orange-blossom-eternelles":"Les Éternelles apelsin guli","sparkling-verbena":"Tetiklantiruvchi verbena","precious-iris":"Nafis iris","kitchen-candle":"Oshxona uchun sham","relaxing-candle":"Orom shami","madeleine":"Madlen","mimosa":"Gullagan mimoza","monoi":"Monoi guli","orange-flower":"Apelsin guli","patchouli":"Pachuli","precious-amber":"Qimmatbaho ambra","precious-wood":"Qimmatbaho yog‘och","eucalyptus":"Evkalipt","rose":"Atirgul","sea-mist":"Dengiz tumani","silver-cedar":"Kumushrang kedr","soft-peony":"Mayin sallagul","vanilla":"Nafis vanil","verbena":"Verbena","vineyard-peach":"Uzumzor shaftolisi","white-camellia-candle":"Oq kameliya","musk-petals":"Mushk va gulbarglar","shooting-star":"Uchar yulduz","fig":"Anjir suti","cotton":"G‘o‘za guli","lavender":"Lavanda","cinnamon":"Apelsin va dolchin","linen":"Toza mato"},"sceneAlts":{"jasmine":"Свеча с жасмином на столе среди зелёных ветвей","fig":"Свеча в окружении спелого инжира","cotton":"Свеча рядом с вазой и хлопком","lavender":"Сбор лаванды в Провансе","cinnamon":"Свеча рядом с палочкой корицы и дольками апельсина","linen":"Свеча и ткань в плетёной корзине"},"family":{"floral":"Цветочные","fruity":"Фруктовые и гурманские","spicy":"Древесные и пряные","fresh":"Свежие и цитрусовые","soft":"Нежные"},"photo":"../../assets/images/durance/","add":"В избранное","added":"В избранном","remove":"Убрать из избранного","favorites":"Избранное","countLabel":"Найдено","shopTitle":"Durance в Узбекистане","savedTitle":"Избранные товары","savedIntro":"Здесь собраны ароматы, которые вы сохранили на этом устройстве","empty":"Ароматы не найдены","emptyHint":"Попробуйте другое название или измените фильтры.","savedEmpty":"В избранном пока нет товаров","savedHint":"Нажмите на сердце рядом с понравившимся ароматом.","allCandles":"Все свечи","reset":"Сбросить фильтры"}</script>
+</body>
+</html>

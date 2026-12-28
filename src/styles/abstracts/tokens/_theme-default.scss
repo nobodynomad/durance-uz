@@ -170,7 +170,10 @@ $role-shades: (
 		"button-secondary-hover": ("neutral", 0),
 		"disabled": ("neutral", 7),
 		"on-emphasis": $on-accent-source,
-		"inverted": ("neutral", 0),
+		"inverted": (
+			1: ("neutral", 0),
+			2: ("neutral", 5),
+		),
 		"link": (
 			1: (
 				"rest": $accent-ink-source,
@@ -197,6 +200,7 @@ $role-shades: (
 			2: ("neutral", 0),
 		),
 		"disabled": ("neutral", 7),
+		"control-hover": ("accent", 4),
 		"accent": (
 			1: $accent-ink-source,
 			2: ("accent", 3),

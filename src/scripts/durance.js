@@ -1,6 +1,11 @@
-import { initCart } from './storefront-cart.js';
+import { initOrderPages } from './orders/index.js';
+import { initCheckout } from './orders/checkout.js';
+import { initAuthDrawer } from './orders/account.js';
+import { state } from './orders/common.js';
+import { initCart, syncCartAction } from './storefront-cart.js';
 import { initCatalog } from './storefront-catalog.js';
 import { formatSum } from '../storefront/pricing.mjs';
+import { cartDrawerId } from '../storefront/cart-drawer.mjs';
 
 const data = JSON.parse(document.getElementById('store-data').textContent);
 const items = { ...data.candles, ...data.extraOffers };
@@ -8,15 +13,25 @@ const ids = Object.keys(items);
 const favorites = new Set();
 const storagePrefix = 'durance:favorite:';
 const dialog = document.querySelector('.quick-view');
-const navigation = document.querySelector('.shop-nav');
-const menuToggle = document.querySelector('.nav-toggle');
-const language = document.querySelector('.language-toggle');
-const hoverMenu = window.matchMedia('(width > 75rem) and (any-hover: hover)');
-let menuTimer;
-let hoverOpenedBranch;
+const cartDrawer = document.getElementById(cartDrawerId);
+const previewCartAction = dialog.querySelector('.cart-action').cloneNode(true);
 const formatMoney = amount => formatSum(amount, document.documentElement.lang);
 initCart(data, formatMoney);
+initCheckout();
+initAuthDrawer();
+initOrderPages();
 const updateCatalog = initCatalog(data, items, favorites, updateLanguageLinks);
+
+document.addEventListener('durance:state', () => {
+  let pricesChanged = false;
+  for (const [id, stock] of Object.entries(state.inventory)) {
+    const item = items[id];
+    if (!item) continue;
+    if (item.price !== stock.price) pricesChanged = true;
+    Object.assign(item, { price: stock.price, inStock: stock.available > 0 });
+  }
+  updateCatalog?.(pricesChanged);
+});
 
 function readFavorites() {
   try {
@@ -38,6 +53,10 @@ function updateLanguageLinks() {
   }
 }
 
+document.addEventListener('click', event => {
+  if (event.target.closest('.language-option')) updateLanguageLinks();
+}, true);
+
 function paintFavorites() {
   for (const button of document.querySelectorAll('[data-save]')) {
     const id = button.dataset.save;
@@ -52,9 +71,11 @@ function paintFavorites() {
     use.setAttribute('href', href);
   }
   const count = document.querySelector('[data-saved-count]');
-  count.textContent = favorites.size;
-  count.hidden = !favorites.size;
-  document.querySelector('[data-saved-link]').setAttribute('aria-label', data.favorites + (favorites.size ? ' · ' + favorites.size : ''));
+  if (count) {
+    count.textContent = favorites.size;
+    count.hidden = !favorites.size;
+    document.querySelector('[data-saved-link]').setAttribute('aria-label', data.favorites + (favorites.size ? ' · ' + favorites.size : ''));
+  }
   updateCatalog?.();
 }
 
@@ -85,11 +106,23 @@ function openPreview(id) {
   img.src = data.photo + id + (data.sceneAlts[id] ? '-scene.webp' : '.webp');
   img.parentElement.classList.toggle('product-pack', !data.sceneAlts[id]);
   dialog.querySelector('[data-save]').dataset.save = id;
-  dialog.querySelector('[data-cart-add]').dataset.cartAdd = id;
-  dialog.querySelector('[data-cart-add]').disabled = item.inStock === false;
+  const action = previewCartAction.cloneNode(true);
+  dialog.querySelector('.cart-action').replaceWith(action);
+  const buyButton = action.querySelector('[data-cart-add]');
+  buyButton.dataset.cartAdd = id;
+  syncCartAction(buyButton, item.inStock !== false);
   paintFavorites();
   dialog.showModal();
 }
+
+dialog.addEventListener('click', event => {
+  if (cartDrawer.open && event.target.closest('[data-cart-go]')) dialog.close();
+});
+dialog.addEventListener('close', () => {
+  if (cartDrawer.open && !cartDrawer.contains(document.activeElement)) {
+    cartDrawer.querySelector('[autofocus]').focus({ preventScroll: true });
+  }
+});
 
 const gallery = document.querySelector('.shop-gallery');
 if (gallery) {
@@ -138,12 +171,6 @@ if (gallery) {
 }
 
 document.addEventListener('click', event => {
-  if (menuToggle.contains(event.target)) {
-    const open = menuToggle.getAttribute('aria-expanded') === 'false';
-    navigation.toggleAttribute('data-open', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-    if (!open) closeBranch();
-  } else if (!navigation.contains(event.target)) closeMenu();
   const save = event.target.closest('[data-save]');
   if (save) toggleFavorite(save.dataset.save);
   const preview = event.target.closest('[data-preview]');
@@ -154,95 +181,6 @@ document.addEventListener('click', event => {
   }
 });
 
-function closeBranch(returnFocus = false) {
-  clearTimeout(menuTimer);
-  hoverOpenedBranch = null;
-  const branch = navigation.querySelector('details[open]');
-  if (!branch) return false;
-  if (returnFocus) {
-    const summary = branch.querySelector('summary');
-    const trigger = summary.getClientRects().length ? summary : branch.parentElement.querySelector('.nav-label');
-    trigger.focus({preventScroll: true});
-  }
-  branch.open = false;
-  return true;
-}
-
-function closeMenu() {
-  closeBranch();
-  navigation.removeAttribute('data-open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-}
-
-for (const entry of navigation.querySelectorAll('.nav-entry')) {
-  entry.addEventListener('pointerenter', event => {
-    if (!hoverMenu.matches || event.pointerType !== 'mouse') return;
-    clearTimeout(menuTimer);
-    const next = entry.querySelector('details');
-    if (next?.open) return;
-    const previous = navigation.querySelector('details[open]');
-    function switchBranch() {
-      closeBranch(previous?.querySelector('.mega-panel').contains(document.activeElement));
-      if (next) {
-        next.open = true;
-        hoverOpenedBranch = next;
-      }
-    }
-    // Let the pointer cross a neighbouring tab on its way into the open panel.
-    if (previous) menuTimer = setTimeout(switchBranch, 120);
-    else switchBranch();
-  });
-}
-navigation.addEventListener('pointerenter', () => clearTimeout(menuTimer));
-navigation.addEventListener('pointerleave', event => {
-  if (!hoverMenu.matches || event.pointerType !== 'mouse') return;
-  clearTimeout(menuTimer);
-  menuTimer = setTimeout(() => {
-    if (!navigation.querySelector('.mega-panel :focus-visible')) closeBranch(!!navigation.querySelector('.mega-panel :focus'));
-  }, 120);
-});
-navigation.addEventListener('click', event => {
-  const summary = event.target.closest('summary');
-  if (!summary) return;
-  clearTimeout(menuTimer);
-  // A mouse click can follow the same pointer entry that just opened the panel.
-  if (summary.parentElement === hoverOpenedBranch && summary.parentElement.open && event.detail && (!event.pointerType || event.pointerType === 'mouse')) {
-    event.preventDefault();
-  }
-  hoverOpenedBranch = null;
-});
-const linkedBranch = navigation.querySelector('.nav-entry--linked details');
-const catalogLink = linkedBranch.previousElementSibling;
-linkedBranch.addEventListener('toggle', () => catalogLink.setAttribute('aria-expanded', String(linkedBranch.open)));
-navigation.addEventListener('keydown', event => {
-  if (event.key !== 'ArrowDown' || !event.target.matches('.nav-label, .nav-subtoggle')) return;
-  const branch = event.target.closest('.nav-entry').querySelector('details');
-  if (!branch) return;
-  event.preventDefault();
-  clearTimeout(menuTimer);
-  hoverOpenedBranch = null;
-  branch.open = true;
-  branch.querySelector('.mega-panel :is(a, button)').focus();
-});
-language.addEventListener('click', closeMenu);
-document.addEventListener('focusin', event => {
-  if (!navigation.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
-  else {
-    const branch = navigation.querySelector('details[open]');
-    if (branch && !branch.parentElement.contains(event.target)) closeBranch();
-    if (event.target === catalogLink && hoverMenu.matches && catalogLink.matches(':focus-visible')) linkedBranch.open = true;
-  }
-});
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  if (closeBranch(navigation.contains(document.activeElement))) event.preventDefault();
-  else if (navigation.hasAttribute('data-open')) {
-    closeMenu();
-    menuToggle.focus();
-  }
-});
-window.matchMedia('(max-width: 75rem)').addEventListener('change', closeMenu);
-
 const budget = new URLSearchParams(location.search).get('budget');
 const budgetLabels = [...document.querySelectorAll('.budget-filter [data-budget]')];
 const selectedBudget = budgetLabels.find(label => label.dataset.budget === budget || label.dataset.legacyBudget === budget);
@@ -251,8 +189,6 @@ if (selectedBudget) {
   for (const label of budgetLabels) label.hidden = label !== selectedBudget;
   for (const card of document.querySelectorAll('#festive [data-price]')) card.hidden = Number(card.dataset.price) > Number(selectedBudget.dataset.budget);
 }
-
-document.querySelector('.newsletter-form').addEventListener('submit', event => event.preventDefault());
 
 function refresh() {
   readFavorites();

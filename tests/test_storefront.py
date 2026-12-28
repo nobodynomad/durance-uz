@@ -36,9 +36,9 @@ class StorefrontTests(unittest.TestCase):
                     self.assertEqual((folder / switches[0]["href"]).resolve(), alternate / name)
                     for tag, attr in [("a", "href"), ("img", "src"), ("link", "href"), ("script", "src")]:
                         for item in tags[tag]:
-                            path = urlsplit(item.get(attr, "")).path
-                            if path:
-                                self.assertTrue((folder / path).is_file(), path)
+                            location = urlsplit(item.get(attr, ""))
+                            if location.path and not (location.scheme or location.netloc):
+                                self.assertTrue((folder / location.path).is_file(), location.path)
                     for use in tags["use"]:
                         location = urlsplit(use["href"])
                         self.assertEqual((folder / location.path).resolve(), sprite)
@@ -85,20 +85,109 @@ class StorefrontTests(unittest.TestCase):
                         self.assertIn(f'href="{href}"', candle_panel)
                     self.assertIn('aria-controls="menu-candles"', before)
                     self.assertNotIn("#icon-chevron-", menu)
-                    self.assertNotIn("<a ", markup.split("<footer", 1)[1].split("</footer>", 1)[0])
+                    footer = markup.split("<footer", 1)[1].split("</footer>", 1)[0]
+                    self.assertEqual(footer.count('<a '), 3)
+                    self.assertEqual(footer.count('href="order/account.html"'), 2)
+                    staff_prefix = "" if folder == STORE else "../"
+                    self.assertIn(f'href="{staff_prefix}order/operator.html"', footer)
                     chrome = PageTags(page).tags
-                    self.assertEqual(sum("nav-entry" in li.get("class", "").split() for li in chrome["li"]), 10)
+                    navigation = next(nav for nav in chrome["nav"] if nav.get("id") == "shop-menu")
+                    self.assertIn("site-nav", navigation["class"].split())
+                    toggle = next(b for b in chrome["button"] if b.get("aria-controls") == "shop-menu")
+                    self.assertIn("site-nav__toggle", toggle["class"].split())
+                    self.assertEqual(sum("site-nav__item" in li.get("class", "").split() for li in chrome["li"]), 10)
                     actions = [b for b in chrome["button"] if "link" in b.get("class", "").split()]
-                    menu_links = [a for a in chrome["a"] if "nav-label" in a.get("class", "").split()]
+                    menu_links = [a for a in chrome["a"] if "site-nav__label" in a.get("class", "").split()]
                     self.assertEqual([a["href"] for a in menu_links], ["candles.html"])
                     label = "Свечи" if folder == STORE else "Shamlar"
                     self.assertRegex(menu, rf'<a [^>]*href="candles.html"[^>]*>{label}</a>')
-                    menu_labels = [el for el in actions + chrome["summary"] + menu_links if "nav-label" in el.get("class", "").split()]
+                    menu_labels = [el for el in actions + chrome["summary"] + menu_links
+                                   if "site-nav__label" in el.get("class", "").split()]
                     self.assertEqual(len(menu_labels), 10)
                     self.assertTrue(all("link--subtle" in b["class"].split() for b in menu_labels))
                     self.assertTrue(all(b.get("type") == "button" and "disabled" not in b and "formaction" not in b for b in actions))
-                    self.assertTrue(any("data-open-cart" in b for b in chrome["button"]))
+                    cart = next(d for d in chrome["dialog"] if d.get("id") == "shop-cart")
+                    self.assertIn("drawer--end", cart["class"].split())
+                    self.assertNotIn("open", cart)
+                    recommendations = next(s for s in chrome["section"] if s.get("aria-labelledby") == "cart-recommendations-title")
+                    self.assertIn("hidden", recommendations)
+                    self.assertCountEqual([b["data-recommendation-scroll"] for b in chrome["button"]
+                                           if b.get("aria-controls") == "cart-recommendations-list"], ["previous", "next"])
+                    cart_button = next(b for b in chrome["button"] if "data-cart-link" in b)
+                    self.assertEqual(cart_button["data-drawer-target"], cart["id"])
+                    self.assertEqual(cart_button["aria-haspopup"], "dialog")
+                    additions = [b for b in chrome["button"] if "data-cart-add" in b]
+                    tile_adds = [b["data-cart-add"] for b in additions if "btn--icon" in b["class"].split()]
+                    steppers = [s for s in chrome["span"] if "data-cart-stepper" in s]
+                    self.assertCountEqual([s["data-cart-stepper"] for s in steppers], tile_adds)
+                    self.assertTrue(all("hidden" in s and s["role"] == "group" for s in steppers))
+                    steps = [b["data-cart-step"] for b in chrome["button"] if "data-cart-step" in b]
+                    self.assertEqual(steps, ["minus", "plus"] * len(steppers))
+                    cart_actions = [b for b in chrome["button"] if "data-cart-go" in b]
+                    self.assertEqual(len(cart_actions), len(additions) - len(tile_adds))
+                    self.assertTrue(all(b["data-drawer-target"] == cart["id"] and "hidden" in b for b in cart_actions))
+                    toast = next(div for div in chrome["div"] if "data-cart-toast" in div)
+                    self.assertEqual(toast["role"], "status")
+                    self.assertIn("hidden", toast)
                     self.assertTrue(any(b.get("data-dropdown-target") == "shop-languages" for b in chrome["button"]))
+
+    def test_checkout_uses_the_same_dialog_in_the_storefront_and_on_its_route(self):
+        for folder in (STORE, STORE / "uz"):
+            with self.subTest(folder=folder):
+                order_pages = folder / "order"
+                checkout = PageTags(order_pages / "checkout.html").tags
+                storefront = PageTags(folder / "candles.html").tags
+                route_dialog = next(d for d in checkout["dialog"] if d.get("id") == "shop-checkout")
+                store_dialog = next(d for d in storefront["dialog"] if d.get("id") == route_dialog["id"])
+                self.assertIn("data-checkout-standalone", route_dialog)
+                self.assertNotIn("data-checkout-standalone", store_dialog)
+                self.assertEqual(checkout["h1"][0]["id"], route_dialog["aria-labelledby"])
+                self.assertTrue(all("shop-header" not in h.get("class", "").split() for h in checkout["header"]))
+                self.assertTrue(all(nav.get("id") != "shop-menu" for nav in checkout.get("nav", [])))
+                close = next(b for b in checkout["button"] if "data-checkout-close" in b)
+                self.assertEqual(close["type"], "button")
+                self.assertIn("autofocus", close)
+                self.assertFalse(any("checkout-back" in b.get("class", "") for b in checkout["button"]))
+                help_links = [a for a in checkout["a"] if a.get("href", "").startswith("../order/terms.html#")]
+                self.assertEqual([urlsplit(a["href"]).fragment for a in help_links], ["delivery", "returns", "rewards"])
+                self.assertTrue(all(a.get("target") == "_blank" for a in help_links))
+                contacts = [a["href"] for a in checkout["a"] if a.get("href", "").startswith(("tel:", "mailto:"))]
+                self.assertEqual(contacts, ["tel:+998933992552", "mailto:info@durance.uz"])
+
+    def test_payment_entry_and_result_use_the_same_fullscreen_dialog(self):
+        for folder in (STORE, STORE / "uz"):
+            for page in ("provider", "payment"):
+                with self.subTest(folder=folder, page=page):
+                    tags = PageTags(folder / "order" / f"{page}.html").tags
+                    modal = next(d for d in tags["dialog"] if d.get("id") == "shop-payment")
+                    self.assertIn("checkout-dialog", modal["class"].split())
+                    title, = tags["h1"]
+                    self.assertEqual(modal["aria-labelledby"], title["id"])
+                    self.assertIn("autofocus", title)
+                    close = next(b for b in tags["button"] if "data-checkout-close" in b)
+                    self.assertNotIn("autofocus", close)
+                    mount = next(d for d in tags["div"] if d.get("id") == "order-app")
+                    self.assertEqual(mount["data-page"], page)
+                    self.assertFalse(any("shop-header" in h.get("class", "").split() for h in tags.get("header", [])))
+                    self.assertFalse(any("crumbs" in nav.get("class", "").split() for nav in tags.get("nav", [])))
+
+    def test_legacy_cart_route_opens_the_drawer(self):
+        for folder in (STORE, STORE / "uz"):
+            with self.subTest(folder=folder):
+                order_pages = folder / "order"
+                cart = PageTags(order_pages / "cart.html").tags
+                redirect = next(meta for meta in cart["meta"] if meta.get("http-equiv") == "refresh")
+                self.assertEqual(redirect["content"], "0;url=../candles.html?cart=open")
+                self.assertNotIn("form", cart)
+
+    def test_site_navigation_is_available_in_the_component_guide(self):
+        tags = PageTags(ROOT / "index.html").tags
+        nav = next(nav for nav in tags["nav"] if nav.get("id") == "guide-site-nav")
+        self.assertIn("site-nav", nav["class"].split())
+        toggle = next(button for button in tags["button"] if button.get("aria-controls") == nav["id"])
+        self.assertIn("site-nav__toggle", toggle["class"].split())
+        self.assertTrue(any(a.get("href") == "#site-navigation-section" for a in tags["a"]))
+        self.assertTrue(any("site-nav__subtoggle" in summary.get("class", "").split() for summary in tags["summary"]))
 
     def test_collection_cards_filters_and_cart_share_product_ids(self):
         for folder in (STORE, STORE / "uz"):

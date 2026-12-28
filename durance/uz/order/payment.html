@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="uz-Latn" data-theme="custom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Buyurtma to‘lovi">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/images/durance/favicon.png">
+  <title>Buyurtma to‘lovi · Durance O‘zbekistonda</title>
+  <link rel="alternate" hreflang="ru" href="../../order/payment.html">
+  <link rel="alternate" hreflang="uz-Latn" href="../order/payment.html">
+  <link rel="stylesheet" href="../../../assets/styles/main.css">
+  <link rel="stylesheet" href="../../../theme.css" id="project-theme">
+  <link rel="stylesheet" href="../../../assets/styles/durance.css">
+  <script src="../../../assets/scripts/main.js" defer></script>
+  <script src="../../../studio.js" defer></script>
+  <script src="../../../assets/scripts/durance.js" defer></script>
+</head>
+<body class="storefront">
+  
+  <dialog id="shop-payment" class="checkout-dialog" aria-labelledby="payment-title">
+    <div class="checkout-screen">
+      <div class="wrapper shop-wrap commerce-shell checkout-content">
+        <h1 id="payment-title" class="checkout-title" tabindex="-1" autofocus>Buyurtma to‘lovi</h1>
+        <button type="button" class="btn btn--ghost btn--icon checkout-close" data-checkout-close aria-label="Yopish"><svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../../assets/images/sprite.svg#icon-dismiss-regular"></use></svg></button>
+        <div id="order-app" data-page="payment" aria-busy="true"><div class="order-skeleton" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div>
+      </div>
+      <footer class="footer-body checkout-footer">
+        <div class="wrapper shop-wrap checkout-footer__inner">
+          <address class="checkout-footer__contacts">
+            <a class="link link--subtle checkout-footer__phone" href="tel:+998933992552">+998 93 399 25 52</a>
+            <a class="link link--subtle" href="mailto:info@durance.uz">info@durance.uz</a>
+          </address>
+          <ul class="checkout-footer__links" role="list"><li><a class="link link--subtle" href="../order/terms.html#delivery" target="_blank" rel="noopener">Yetkazib berish va to‘lov</a></li><li><a class="link link--subtle" href="../order/terms.html#returns" target="_blank" rel="noopener">Qaytarish va almashtirish</a></li><li><a class="link link--subtle" href="../order/terms.html#rewards" target="_blank" rel="noopener">Sodiqlik dasturi</a></li></ul>
+        </div>
+      </footer>
+    </div>
+  </dialog><noscript>Buyurtmani to‘lash uchun JavaScript’ni yoqing. <a href="../order/account.html">Shaxsiy kabinet</a></noscript>
+  <dialog id="shop-checkout" class="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="checkout-screen">
+      <div class="wrapper shop-wrap commerce-shell checkout-content">
+        <h2 id="checkout-title" class="checkout-title">Buyurtmani rasmiylashtirish</h2>
+        <button type="button" class="btn btn--ghost btn--icon checkout-close" data-checkout-close aria-label="Yopish" autofocus><svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../../assets/images/sprite.svg#icon-dismiss-regular"></use></svg></button>
+        <div id="checkout-app" aria-busy="true"><div class="order-skeleton" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div>
+      </div>
+      <footer class="footer-body checkout-footer">
+        <div class="wrapper shop-wrap checkout-footer__inner">
+          <address class="checkout-footer__contacts">
+            <a class="link link--subtle checkout-footer__phone" href="tel:+998933992552">+998 93 399 25 52</a>
+            <a class="link link--subtle" href="mailto:info@durance.uz">info@durance.uz</a>
+          </address>
+          <ul class="checkout-footer__links" role="list"><li><a class="link link--subtle" href="../order/terms.html#delivery" target="_blank" rel="noopener">Yetkazib berish va to‘lov</a></li><li><a class="link link--subtle" href="../order/terms.html#returns" target="_blank" rel="noopener">Qaytarish va almashtirish</a></li><li><a class="link link--subtle" href="../order/terms.html#rewards" target="_blank" rel="noopener">Sodiqlik dasturi</a></li></ul>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+  <dialog class="quick-view" aria-labelledby="preview-title">
+      <form method="dialog"><button class="btn btn--icon btn--ghost preview-close" aria-label="Yopish" autofocus><svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../../assets/images/sprite.svg#icon-dismiss-regular"></use></svg></button></form>
+      <div class="preview-content"><div class="preview-photo"><img data-preview-photo width="600" height="600" alt=""></div>
+        <div class="preview-copy"><p class="eyebrow" data-preview-collection></p><h2 id="preview-title"></h2><p class="text-label" data-preview-meta></p>
+          <p data-preview-description></p><p class="text-label" data-preview-price></p><span class="cart-action">
+      <button class="btn btn--primary buy-action" type="button" data-cart-add="fig"><svg class="icon icon--sm" aria-hidden="true" focusable="false" width="20" height="20"><use href="../../../assets/images/sprite.svg#icon-cart-regular"></use></svg><span data-cart-label>Savatga qo‘shish</span></button>
+      <button type="button" class="btn btn--primary buy-action" data-cart-go data-drawer-target="shop-cart" aria-controls="shop-cart" aria-haspopup="dialog" hidden><svg class="icon icon--sm" aria-hidden="true" focusable="false" width="20" height="20"><use href="../../../assets/images/sprite.svg#icon-cart-regular"></use></svg>Savatga o‘tish</button>
+      <span class="cart-feedback" data-error-box role="status"></span></span><button type="button" class="btn save-action" data-save="fig" aria-pressed="false" aria-label="Sevimlilarga qo‘shish · Anjir suti">
+      <svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../../assets/images/sprite.svg#icon-heart-regular"></use></svg><span data-save-label>Sevimlilarga qo‘shish</span>
+    </button></div>
+      </div></dialog>
+  <dialog id="shop-cart" class="drawer drawer--end cart-drawer" aria-labelledby="cart-drawer-title">
+    <div class="drawer__backdrop" aria-hidden="true"></div>
+    <div class="drawer__wrapper">
+      <header class="cart-drawer__header">
+        <h2 id="cart-drawer-title">Savat</h2>
+        <div class="cart-drawer__actions">
+          <button type="button" class="btn btn--ghost" data-act="clear" hidden>Tozalash</button>
+          <button type="button" class="btn btn--ghost btn--icon" data-drawer-hide="shop-cart" aria-label="Yopish" autofocus><svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../../assets/images/sprite.svg#icon-dismiss-regular"></use></svg></button>
+        </div>
+      </header>
+      <div class="cart-drawer__body">
+        <div data-cart-items><div class="order-skeleton" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div>
+        <p class="order-error" role="alert" data-error-box></p>
+        <button type="button" class="btn btn--secondary" data-act="retry" hidden>Qayta urinish</button>
+        <section class="cart-recommendations" aria-labelledby="cart-recommendations-title" hidden>
+          <div class="cart-recommendations__heading">
+            <h3 id="cart-recommendations-title">Siz uchun tanladik</h3>
+            <div class="cart-recommendations__controls" hidden>
+              <button type="button" class="btn btn--ghost btn--icon btn--sm" data-recommendation-scroll="previous" aria-controls="cart-recommendations-list" aria-label="Oldingi mahsulotlar"><svg class="icon icon--sm" aria-hidden="true" focusable="false" width="20" height="20"><use href="../../../assets/images/sprite.svg#icon-arrow-left-regular"></use></svg></button>
+              <button type="button" class="btn btn--ghost btn--icon btn--sm" data-recommendation-scroll="next" aria-controls="cart-recommendations-list" aria-label="Keyingi mahsulotlar"><svg class="icon icon--sm" aria-hidden="true" focusable="false" width="20" height="20"><use href="../../../assets/images/sprite.svg#icon-arrow-right-regular"></use></svg></button>
+            </div>
+          </div>
+          <ul id="cart-recommendations-list" class="cart-recommendations__list" role="list"></ul>
+        </section>
+      </div>
+      <div class="cart-drawer__footer" data-cart-summary hidden></div>
+    </div>
+  </dialog>
+  <dialog id="shop-auth" class="drawer drawer--end auth-drawer" aria-labelledby="shop-auth-title">
+    <div class="drawer__backdrop" aria-hidden="true"></div>
+    <div class="drawer__wrapper">
+      <button type="button" class="btn btn--ghost btn--icon drawer__close" data-drawer-hide="shop-auth" aria-label="Yopish" autofocus><svg class="icon " aria-hidden="true" focusable="false" width="20" height="20"><use href="../../../assets/images/sprite.svg#icon-dismiss-regular"></use></svg></button>
+      <div class="commerce-shell auth-drawer__content" data-auth-form></div>
+    </div>
+  </dialog>
+  <div class="cart-toast" data-cart-toast popover="manual" role="status" hidden>
+    <span class="cart-toast__photo product-pack"><img data-cart-toast-photo width="64" height="64" alt=""></span>
+    <div class="cart-toast__details">
+      <span class="cart-toast__status"><svg class="icon icon--xs" aria-hidden="true" focusable="false" width="20" height="20"><use href="../../../assets/images/sprite.svg#icon-cart-regular"></use></svg>Mahsulot savatga qo‘shildi</span>
+      <strong class="cart-toast__product" data-cart-toast-product></strong>
+      <small class="cart-toast__size" data-cart-toast-size></small>
+    </div>
+  </div>
+  <script id="store-data" type="application/json">{"shop":"../","cartProducts":{"cotton-musk":["Paxta va mushk","180 g",439952],"orange-blossom-eternelles":["Les Éternelles apelsin guli","180 g",439952],"sparkling-verbena":["Tetiklantiruvchi verbena","180 g",439952],"precious-iris":["Nafis iris","180 g",439952],"kitchen-candle":["Oshxona uchun sham","180 g",361389],"relaxing-candle":["Orom shami","200 g",377102],"madeleine":["Madlen","180 g",361389],"mimosa":["Gullagan mimoza","180 g",252972],"monoi":["Monoi guli","180 g",361389],"orange-flower":["Apelsin guli","180 g",361389],"patchouli":["Pachuli","180 g",361389],"precious-amber":["Qimmatbaho ambra","180 g",361389],"precious-wood":["Qimmatbaho yog‘och","180 g",361389],"eucalyptus":["Evkalipt","180 g",361389],"rose":["Atirgul","180 g",361389],"sea-mist":["Dengiz tumani","180 g",361389],"silver-cedar":["Kumushrang kedr","180 g",361389],"soft-peony":["Mayin sallagul","180 g",361389],"vanilla":["Nafis vanil","180 g",361389],"verbena":["Verbena","180 g",361389],"vineyard-peach":["Uzumzor shaftolisi","180 g",361389],"white-camellia-candle":["Oq kameliya","180 g",361389],"musk-petals":["Mushk va gulbarglar","180 g",361389],"shooting-star":["Uchar yulduz","180 g",274970],"jasmine":["Yasmin xushbo‘y shami","180 g",361389],"fig":["Anjir suti","180 g",361389],"cotton":["G‘o‘za guli","180 g",361389],"lavender":["Lavanda","180 g",361389],"cinnamon":["Apelsin va dolchin","180 g",361389],"linen":["Toza mato","180 g",361389],"calendar":["Durance advent taqvimi 2026","24 kun",659928],"pine-spray":["«Qarag‘ay ostida» uy spreyi","100 ml",263971],"cherry-spray":["«Baxmal olcha» uy spreyi","100 ml",263971],"rose-spray":["«Sulton atirguli» uy spreyi","100 ml",263971],"camellia":["«Oq kameliya» diffuzor to‘ldirgichi","250 ml",345677],"orange-spray":["«Apelsin va dolchin» uy spreyi","100 ml",361389],"neroli":["«Apelsin guli» parfyumeriya suvi","50 ml",628503]},"cart":"Savat","basketAdd":"Savatga qo‘shish","products":{"cotton-musk":["Paxta va mushk","Les Éternelles to‘plamidagi paxta va oq mushkning mayin, upasimon ifori."],"orange-blossom-eternelles":["Les Éternelles apelsin guli","Apelsinning oq gullariga xos musaffo va mayin ifor."],"sparkling-verbena":["Tetiklantiruvchi verbena","Les Éternelles to‘plamidagi verbenaning sitrus va ko‘kat ifori."],"precious-iris":["Nafis iris","Irisning upasimon gul ifori mayin yog‘och notalari bilan uyg‘unlashadi."],"kitchen-candle":["Oshxona uchun sham","Taom pishirgandan keyin oshxonaga sitrus va giyohlar iforini beradi."],"relaxing-candle":["Orom shami","Dam olish uchun lavanda, apelsin guli va mushk ifori."],"madeleine":["Madlen","Fransuz biskvit pechenyesining iliq ifori."],"mimosa":["Gullagan mimoza","Mimoza gulining mayin, upasimon ifori."],"monoi":["Monoi guli","Tropik notalarga boy oq gullar ifori."],"orange-flower":["Apelsin guli","Klassik to‘plamdagi apelsin gulining musaffo ifori."],"patchouli":["Pachuli","Pachulining tuproq va yog‘ochni eslatuvchi chuqur ifori."],"precious-amber":["Qimmatbaho ambra","Mayin ziravorlarga boy iliq ambra ifori."],"precious-wood":["Qimmatbaho yog‘och","Mushk bilan uyg‘unlashgan boy yog‘och ifori."],"eucalyptus":["Evkalipt","Evkalipt barglarining salqin, giyohli ifori."],"rose":["Atirgul","Atirgul yaproqlarining mayin, upasimon ifori."],"sea-mist":["Dengiz tumani","Mineral notalarga boy musaffo dengiz ifori."],"silver-cedar":["Kumushrang kedr","Kedr yog‘ochining quruq va musaffo ifori."],"soft-peony":["Mayin sallagul","Yangi ochilgan sallagulning yengil ifori."],"vanilla":["Nafis vanil","Vanilning qaymoqsimon, shirin ifori."],"verbena":["Verbena","Sitrus notalariga boy yashil verbena ifori."],"vineyard-peach":["Uzumzor shaftolisi","Oq shaftoli va o‘rik atirgul, sandal va vanil bilan uyg‘unlashadi."],"white-camellia-candle":["Oq kameliya","Oq kameliya gulining mayin, upasimon ifori."],"musk-petals":["Mushk va gulbarglar","Mushk va tonka fonida yasmin, binafsha va apelsin gullari."],"shooting-star":["Uchar yulduz","Rojdestvo to‘plamidagi bergamot, yasmin va mushk iforli sham."],"jasmine":["Yasmin","Oq gullar, tuberoza va kedrning mayin ifori."],"fig":["Anjir suti","Sutning mayin ohanglari bilan uyg‘unlashgan pishgan anjir ifori."],"cotton":["G‘o‘za guli","Toza matoni eslatuvchi mayin, upasimon ifor."],"lavender":["Lavanda","Provans lavandasining giyohlarni eslatuvchi ifori."],"cinnamon":["Apelsin va dolchin","Apelsinning tetik hidi dolchinning iliq ifori bilan uyg‘unlashadi."],"linen":["Toza mato","Yangi yuvilgan matoning musaffo ifori."]},"candles":{"jasmine":{"collection":"classic","family":"floral","price":361389,"sku":"045240","points":23,"rewardValue":3614},"cotton-musk":{"collection":"natural","family":"soft","price":439952,"points":28,"rewardValue":4400},"orange-blossom-eternelles":{"collection":"natural","family":"floral","price":439952,"points":28,"rewardValue":4400},"sparkling-verbena":{"collection":"natural","family":"fresh","price":439952,"points":28,"rewardValue":4400},"precious-iris":{"collection":"natural","family":"floral","price":439952,"points":28,"rewardValue":4400},"kitchen-candle":{"collection":"functional","family":"soft","price":361389,"points":23,"rewardValue":3614},"relaxing-candle":{"collection":"classic","family":"floral","price":377102,"grams":200,"points":24,"rewardValue":3771},"cinnamon":{"collection":"classic","family":"spicy","price":361389,"points":23,"rewardValue":3614},"cotton":{"collection":"classic","family":"soft","price":361389,"sku":"045248","points":23,"rewardValue":3614},"fig":{"collection":"classic","family":"fruity","price":361389,"points":23,"rewardValue":3614},"linen":{"collection":"classic","family":"fresh","price":361389,"points":23,"rewardValue":3614},"lavender":{"collection":"classic","family":"floral","price":361389,"points":23,"rewardValue":3614},"madeleine":{"collection":"classic","family":"fruity","price":361389,"points":23,"rewardValue":3614},"mimosa":{"collection":"classic","family":"floral","price":252972,"previous":361389,"points":17,"rewardValue":2671},"monoi":{"collection":"classic","family":"floral","price":361389,"points":23,"rewardValue":3614},"orange-flower":{"collection":"classic","family":"floral","price":361389,"points":23,"rewardValue":3614},"patchouli":{"collection":"classic","family":"spicy","price":361389,"points":23,"rewardValue":3614},"precious-amber":{"collection":"classic","family":"spicy","price":361389,"points":23,"rewardValue":3614},"precious-wood":{"collection":"classic","family":"spicy","price":361389,"points":23,"rewardValue":3614},"eucalyptus":{"collection":"functional","family":"fresh","price":361389,"points":23,"rewardValue":3614},"rose":{"collection":"classic","family":"floral","price":361389,"points":23,"rewardValue":3614},"sea-mist":{"collection":"classic","family":"fresh","price":361389,"points":23,"rewardValue":3614},"silver-cedar":{"collection":"classic","family":"spicy","price":361389,"points":23,"rewardValue":3614},"soft-peony":{"collection":"classic","family":"floral","price":361389,"points":23,"rewardValue":3614},"vanilla":{"collection":"classic","family":"fruity","price":361389,"points":23,"rewardValue":3614},"verbena":{"collection":"classic","family":"fresh","price":361389,"points":23,"rewardValue":3614},"vineyard-peach":{"collection":"classic","family":"fruity","price":361389,"points":23,"rewardValue":3614},"white-camellia-candle":{"collection":"classic","family":"soft","price":361389,"points":23,"rewardValue":3614},"musk-petals":{"collection":"classic","family":"soft","price":361389,"points":23,"rewardValue":3614},"shooting-star":{"collection":"seasonal","family":"soft","price":274970,"previous":392814,"christmas":true,"points":18,"rewardValue":2828}},"extraOffers":{"calendar":{"price":659928,"previous":942754,"points":42,"rewardValue":6599,"collection":"christmas"},"pine-spray":{"family":"spicy","price":263971,"previous":377102,"points":17,"rewardValue":2671,"collection":"christmas"},"cherry-spray":{"family":"fruity","price":263971,"previous":377102,"points":17,"rewardValue":2671,"collection":"christmas"},"rose-spray":{"family":"floral","price":263971,"previous":377102,"points":17,"rewardValue":2671,"collection":"christmas"},"camellia":{"price":345677,"points":22,"rewardValue":3457,"collection":"daily"},"orange-spray":{"price":361389,"points":23,"rewardValue":3614,"collection":"daily"},"neroli":{"price":628503,"points":40,"rewardValue":6285,"collection":"daily"}},"offerCollections":{"christmas":"Bayram to‘plami","daily":"Kundalik odatlaringizga ifor"},"bonus":"Bonus","collections":{"all":"Barcha shamlar","classic":"Klassik","natural":"Tabiiy","seasonal":"Mavsumiy","functional":"Maxsus maqsadli","christmas":"Rojdestvo shamlari"},"otherNames":{"calendar":"Адвент-календарь Durance 2026","pine-spray":"Спрей для дома «Под сосной»","cherry-spray":"Спрей для дома «Бархатная вишня»","rose-spray":"Спрей для дома «Роза султана»","camellia":"Рефил для диффузора «Белая камелия»","orange-spray":"Спрей для дома «Апельсин и корица»","jasmine":"Жасмин","neroli":"Парфюмерная вода «Цветок апельсина»","cotton-musk":"Хлопковый мускус","orange-blossom-eternelles":"Флёрдоранж Les Éternelles","sparkling-verbena":"Искристая вербена","precious-iris":"Драгоценный ирис","kitchen-candle":"Свеча для кухни","relaxing-candle":"Расслабляющая свеча","madeleine":"Мадлен","mimosa":"Цветущая мимоза","monoi":"Цветок монои","orange-flower":"Цветок апельсина","patchouli":"Пачули","precious-amber":"Драгоценная амбра","precious-wood":"Ценные породы дерева","eucalyptus":"Эвкалипт","rose":"Роза","sea-mist":"Морская дымка","silver-cedar":"Серебристый кедр","soft-peony":"Нежный пион","vanilla":"Изысканная ваниль","verbena":"Вербена","vineyard-peach":"Виноградный персик","white-camellia-candle":"Белая камелия","musk-petals":"Мускусные лепестки","shooting-star":"Падающая звезда","fig":"Инжирное молоко","cotton":"Цветок хлопка","lavender":"Лаванда","cinnamon":"Апельсин и корица","linen":"Чистый лён"},"sceneAlts":{"jasmine":"Yashil novdalar orasidagi stol ustida Yasmin shami","fig":"Pishgan anjirlar orasidagi sham","cotton":"Guldon va paxta yonidagi sham","lavender":"Provansda lavanda terimi","cinnamon":"Dolchin tayoqchasi va apelsin bo‘laklari yonidagi sham","linen":"To‘qilgan savatdagi sham va mato"},"family":{"floral":"Gulli","fruity":"Mevali va shirin","spicy":"Yog‘och va ziravorli","fresh":"Musaffo va sitrusli","soft":"Mayin"},"photo":"../../../assets/images/durance/","add":"Sevimlilarga qo‘shish","added":"Sevimlilarda","remove":"Sevimlilardan olib tashlash","favorites":"Sevimlilar","countLabel":"Topildi","shopTitle":"Durance O‘zbekistonda","savedTitle":"Sevimli mahsulotlar","savedIntro":"Shu qurilmada saqlagan iforlaringiz shu yerda ko‘rinadi","empty":"Ifor topilmadi","emptyHint":"Boshqa nomni kiriting yoki filtrlarni o‘zgartiring.","savedEmpty":"Sevimlilar ro‘yxati hozircha bo‘sh","savedHint":"Yoqtirgan iforingiz yonidagi yurakchani bosing.","allCandles":"Barcha shamlar","reset":"Filtrlarni tozalash"}</script>
+</body>
+</html>

@@ -83,6 +83,12 @@
 		}
 	}
 
+	@media (hover: hover) {
+		.radio:hover > .radio__input:enabled ~ & {
+			border-color: get-token("color", "border", "control-hover");
+		}
+	}
+
 	// Disabled state
 	.radio__input:disabled ~ & {
 		background-color: get-token("color", "background", "disabled");

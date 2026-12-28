@@ -10,8 +10,8 @@
 /**
  * Initialize all accordions
  */
-export function initAccordions() {
-	const containers = document.querySelectorAll('.accordion');
+export function initAccordions(root = document) {
+	const containers = root.querySelectorAll('.accordion:not([data-accordion-initialized])');
 
 	containers.forEach((container, containerIndex) => {
 		// Get accordion mode: 'single' or 'multiple'
@@ -24,6 +24,7 @@ export function initAccordions() {
 			console.warn('⚠️ No accordion items found in:', container);
 			return;
 		}
+		container.dataset.accordionInitialized = '';
 
 		const triggers = [];
 

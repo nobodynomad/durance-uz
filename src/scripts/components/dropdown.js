@@ -9,19 +9,22 @@
 
 import { createPopper } from '@popperjs/core';
 
+const selector = '[data-dropdown-target]';
+
 /**
- * Initialize all dropdowns
+ * Initialize dropdowns, including those rendered after page load.
+ * Panels with data-dropdown-keep-open stay open when clicked inside.
  */
 export function initDropdowns() {
-	const triggers = document.querySelectorAll('[data-dropdown-target]');
+	const dropdowns = new Map();
 
-	function close(trigger, target) {
+	function close({ trigger, target }) {
 		target.removeAttribute('data-show');
 		trigger.setAttribute('aria-expanded', 'false');
 	}
 
-	triggers.forEach((trigger) => {
-		if (trigger.disabled || trigger.hasAttribute('disabled')) {
+	function register(trigger) {
+		if (dropdowns.has(trigger) || trigger.disabled || trigger.hasAttribute('disabled')) {
 			return;
 		}
 
@@ -71,59 +74,68 @@ export function initDropdowns() {
 
 		trigger.setAttribute('aria-controls', targetId);
 		trigger.setAttribute('aria-expanded', String(target.hasAttribute('data-show')));
-		document.addEventListener('keydown', (event) => {
-			if (event.key === 'Escape' && target.hasAttribute('data-show')) {
-				close(trigger, target);
-				trigger.focus();
+		dropdowns.set(trigger, { trigger, target, popperInstance });
+	}
+
+	document.querySelectorAll(selector).forEach(register);
+	new MutationObserver((records) => {
+		for (const [trigger, { target, popperInstance }] of dropdowns) {
+			if (!trigger.isConnected || !target.isConnected) {
+				popperInstance.destroy();
+				dropdowns.delete(trigger);
 			}
-		});
-		document.addEventListener('focusin', (event) => {
-			if (target.hasAttribute('data-show') && !target.contains(event.target) && !trigger.contains(event.target)) {
-				close(trigger, target);
+		}
+		for (const record of records) {
+			for (const node of record.addedNodes) {
+				if (node.nodeType !== Node.ELEMENT_NODE || !node.isConnected) continue;
+				if (node.matches(selector)) register(node);
+				node.querySelectorAll(selector).forEach(register);
 			}
-		});
+		}
+	}).observe(document.body, { childList: true, subtree: true });
 
-		// Toggle dropdown
-		trigger.addEventListener('click', (e) => {
-			e.stopPropagation();
-
-			// Close all other dropdowns
-			document.querySelectorAll('[data-dropdown-target]').forEach((otherTrigger) => {
-				if (otherTrigger !== trigger) {
-					const otherId = otherTrigger.getAttribute('data-dropdown-target');
-					const otherTarget = document.getElementById(otherId);
-					if (otherTarget) {
-						close(otherTrigger, otherTarget);
-					}
-				}
-			});
-
-			// Toggle current dropdown
-			const isOpen = target.hasAttribute('data-show');
-			if (isOpen) {
-				close(trigger, target);
-			} else {
-				target.setAttribute('data-show', '');
-				trigger.setAttribute('aria-expanded', 'true');
-				popperInstance.update();
-			}
-		});
-	});
-
-	// Close all dropdowns on outside click
-	document.addEventListener('click', (e) => {
-		if (!e.target.closest('[data-dropdown-target]')) {
-			document.querySelectorAll('[data-dropdown-target]').forEach((trigger) => {
-				const targetId = trigger.getAttribute('data-dropdown-target');
-				const target = document.getElementById(targetId);
-				if (target) {
-					close(trigger, target);
-				}
-			});
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		for (const dropdown of dropdowns.values()) {
+			if (!dropdown.target.hasAttribute('data-show')) continue;
+			close(dropdown);
+			dropdown.trigger.focus();
 		}
 	});
 
-	console.log(`✅ Initialized ${triggers.length} dropdown(s)`);
+	document.addEventListener('focusin', (event) => {
+		for (const dropdown of dropdowns.values()) {
+			const { trigger, target } = dropdown;
+			if (target.hasAttribute('data-show') && !target.contains(event.target) && !trigger.contains(event.target)) {
+				close(dropdown);
+			}
+		}
+	});
+
+	document.addEventListener('click', (event) => {
+		const path = event.composedPath();
+		const clicked = dropdowns.get(path.find(node => dropdowns.has(node)));
+		for (const dropdown of dropdowns.values()) {
+			const { target, popperInstance } = dropdown;
+			if (dropdown === clicked || !target.hasAttribute('data-show')) continue;
+			if (target.hasAttribute('data-dropdown-keep-open') && path.includes(target)) {
+				popperInstance.update();
+				continue;
+			}
+			close(dropdown);
+		}
+		if (!clicked) return;
+
+		const { trigger, target, popperInstance } = clicked;
+		if (trigger.disabled || trigger.hasAttribute('disabled')) return;
+		if (target.hasAttribute('data-show')) {
+			close(clicked);
+			return;
+		}
+		target.setAttribute('data-show', '');
+		trigger.setAttribute('aria-expanded', 'true');
+		popperInstance.update();
+	});
 }
 
 /**

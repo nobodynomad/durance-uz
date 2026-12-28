@@ -1,7 +1,6 @@
 @use "../abstracts/tokens/typography" as type;
 @use "../abstracts/functions/get-token" as *;
 @use "../abstracts/mixins/focus-visible" as *;
-@use "../abstracts/mixins/transition" as *;
 
 /* ======================================================
   1.0 BASE STYLES
@@ -20,8 +19,14 @@
 	border: get-token("border-width", "default") solid get-token("color", "border", "neutral", 1);
 	border-radius: get-token("border-radius", "none");
 
-	// Focus state
-	&:focus-within {
+	@media (hover: hover) {
+		&:hover:not([data-validation-status], :has(> :disabled, > [aria-invalid="true"])) {
+			border-color: get-token("color", "border", "control-hover");
+		}
+	}
+
+	// Show the outline during keyboard focus or while the list is open.
+	&:has(> :focus-visible, > .select__control[aria-expanded="true"]) {
 		@include focus-visible;
 	}
 }
@@ -39,7 +44,8 @@
 
 /* 1.3 INPUT
 /––––––––––––––––––––––––------------ */
-.select__input {
+.select__input,
+.select__control {
 	inline-size: 100%;
 	padding-inline-start: get-token("space", 100);
 	padding-inline-end: calc(get-token("icon-size", "md") + get-token("space", 200));
@@ -55,12 +61,166 @@
 	}
 }
 
+.select[data-select-enhanced] > .select__input {
+	// Preserve the select's intrinsic width and form value.
+	visibility: hidden;
+}
+
+.select__control {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	min-inline-size: 0;
+	text-align: start;
+}
+
+.select__value {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.select:has(> select:disabled, > .select__control:disabled) {
+	color: get-token("color", "foreground", "disabled");
+	background: get-token("color", "background", "disabled");
+	border-color: get-token("color", "border", "disabled");
+}
+
+.select__control:disabled {
+	cursor: default;
+}
+
+.select:has(> [aria-expanded="true"]) > .select__icon {
+	transform: translateY(-50%) rotate(180deg);
+}
+
+.select:not(:has(> .select__icon))::after {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: get-token("space", 150);
+	inline-size: .45rem;
+	block-size: .45rem;
+	color: get-token("color", "foreground", "control-icon");
+	border-inline-end: 1px solid;
+	border-block-end: 1px solid;
+	transform: translateY(-75%) rotate(45deg);
+	pointer-events: none;
+	content: "";
+}
+
+.select:not(:has(> .select__icon)):has(> [aria-expanded="true"])::after {
+	transform: translateY(-25%) rotate(225deg);
+}
+
+.select__popup.dropdown {
+	display: flex;
+	flex-direction: column;
+	inline-size: var(--select-trigger-width);
+	max-inline-size: calc(100vw - #{get-token("space", 200)});
+	max-block-size: min(18rem, var(--select-menu-room, 50vh));
+	padding-block: get-token("space", 150);
+}
+
+.select__list {
+	min-block-size: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+
+.select__popup[hidden],
+.select__group[hidden],
+.select__option[hidden] {
+	display: none;
+}
+
+.select__search {
+	flex: none;
+	margin-block-end: get-token("space", 100);
+}
+
+.select__empty {
+	padding-inline: get-token("space", 100);
+	@include type.text-style("body");
+	color: get-token("color", "foreground", "neutral", 2);
+}
+
+.select__option-detail {
+	display: block;
+	@include type.text-style("caption");
+}
+
+.select__group,
+.select__group-label {
+	display: block;
+}
+
+.select__group-label {
+	padding: get-token("space", 100);
+	@include type.text-style("caption");
+	color: get-token("color", "foreground", "neutral", 2);
+}
+
+.select__control:focus-visible + .select__popup .select__option[data-active],
+.select__popup:has(.select__search :focus-visible) .select__option[data-active] {
+	@include focus-visible($width: 1px, $offset: -1px);
+}
+
+.select__option {
+	display: flex;
+	gap: get-token("space", 100);
+	align-items: center;
+	justify-content: space-between;
+	padding: get-token("space", 050) get-token("space", 100);
+	@include type.text-style("body");
+	color: get-token("color", "foreground", "link", 2, "rest");
+	border-radius: get-token("border-radius", "xs");
+	cursor: pointer;
+	overflow-wrap: anywhere;
+
+	&[aria-selected="true"] {
+		color: get-token("color", "foreground", "link", 2, "hover");
+	}
+
+	@media (hover: hover) {
+		&:hover:not([aria-disabled="true"]) {
+			color: get-token("color", "foreground", "link", 2, "hover");
+		}
+	}
+
+	&[aria-disabled="true"] {
+		color: get-token("color", "foreground", "disabled");
+		cursor: default;
+	}
+
+	&::after {
+		flex: none;
+		inline-size: .6rem;
+		block-size: .35rem;
+		visibility: hidden;
+		border-left: 2px solid currentColor;
+		border-bottom: 2px solid currentColor;
+		transform: rotate(-45deg);
+		content: "";
+	}
+
+	&[aria-selected="true"]::after {
+		visibility: visible;
+	}
+}
+
 /* ======================================================
   2.0 VALIDATION STATUS
 ====================================================== */
 
 /* 2.1 ERROR
 /––––––––––––––––––––––––------------ */
-.select[data-validation-status="error"]:focus-within {
+.select:has(> .select__control[aria-invalid="true"]) {
+	border-color: get-token("color", "border", "danger", 1);
+}
+
+.select[data-validation-status="error"]:focus-within,
+.select:has(> .select__control[aria-invalid="true"]):focus-within {
 	outline-color: get-token("color", "border", "danger", 1);
 }
